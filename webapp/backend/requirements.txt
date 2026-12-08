@@ -16,3 +16,5 @@ joblib>=1.3
 pillow>=10.1
 imageio-ffmpeg>=0.5
 lap>=0.5
+# Dynamic Scene Graph: jersey numbers (optional; the DSG stage is skipped without it)
+easyocr>=1.7

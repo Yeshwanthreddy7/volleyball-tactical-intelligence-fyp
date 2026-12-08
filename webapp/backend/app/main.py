@@ -32,6 +32,7 @@ OUTPUT_FILES = {
     "annotated_ultra.mp4", "annotated_high.mp4", "annotated_medium.mp4", "annotated_low.mp4",
     "poster.jpg", "opponent_report.txt", "opponent_report.csv", "opponent_report.json",
     "tactical_report.txt", "tactical_report.csv", "tactical_report.json", "player_report.txt",
+    "player_actions.txt", "player_actions.csv",
 }
 
 app = FastAPI(title=config.SITE_NAME, version="1.0.0", docs_url="/api/docs-ui", openapi_url="/api/openapi.json")

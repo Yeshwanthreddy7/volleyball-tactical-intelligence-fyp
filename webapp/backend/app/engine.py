@@ -10,11 +10,13 @@ It drives the project's own research code, unmodified:
               BASEFRAMES/detect_court_corners.py court lines -> homography
   2. detect   OUTPUTS/bicausal_extract.py        YOLO11m-pose + BoT-SORT and the
                                                  volleyball ball model
-  3. render   NEW_OUTPUTS/code/new_render.py     video: near team's in-court players
-              NEW_OUTPUTS/code/team_tactics.py   (ring of links) + continuous ball only;
-                                                 CSVs: near team's four tactics
-                                                 (tactical_ml_v6.joblib) and the far
-                                                 team's SERVE / SPIKE / BLOCK
+  3. DSG      DSG/code/dsg_video.py              jersey numbers of our players (EasyOCR),
+                                                 per-frame Dynamic Scene Graph, our team's
+                                                 tactic from the calibrated GRU
+                                                 (DSG/models/dsg_model.pt), who-did-what
+                                                 timeline by shirt number, opponent
+                                                 SERVE / SPIKE / BLOCK, and the annotated
+                                                 video (graph + side panel on every frame)
   4. encode   ffmpeg: master MP4 (H.264 + original AAC audio, faststart) and
               720p / 480p / 360p renditions
   5. reports  app/reports.py: team tactical report + opponent action report
@@ -34,6 +36,7 @@ import subprocess
 import sys
 import time
 import traceback
+from collections import Counter
 from pathlib import Path
 
 import cv2
@@ -222,76 +225,96 @@ def _linux_font(size, bold=False):
     return ImageFont.load_default(size=size)
 
 
-def render_video(cache: Path, job_dir: Path, progress: Progress, lo: float, hi: float):
-    import new_render as nr
+def render_video(cache: Path, job_dir: Path, progress: Progress, lo: float, hi: float) -> dict:
+    """Dynamic Scene Graph pass (DSG/code/dsg_video.py) -> everything the site shows.
 
-    nr.ROOT = job_dir
+    * jersey numbers of our players (EasyOCR) -> persistent identity "#19"
+    * per-frame scene graph: our players, opponents, ball and net, typed edges
+    * our team's tactic per frame: GRU over the full graph embeddings (opponents,
+      net, jumps, possession), temperature-calibrated (LOVO macro-F1 0.623 on
+      946 re-detected clips)
+    * who made each tactic moment happen + per-player stats, by shirt number
+    * our players' action timeline (time, #jersey, action)
+    * opponent SERVE / SPIKE / BLOCK (report only)
+    * the annotated video: every frame with the graph + side panel
+    """
+    import new_render as nr
+    sys.path.insert(0, str(config.REPO_ROOT / "DSG" / "code"))
+    import dsg_video as dv
+
+    nr.ROOT = job_dir                       # camera_ok_mask reads the job's own base frame
     out = job_dir / "render" / "annotated_raw.mp4"
     out.parent.mkdir(exist_ok=True)
+    dsg_dir = job_dir / "dsg" / "job"
+    dsg_dir.mkdir(parents=True, exist_ok=True)
     pat = re.compile(r"render (\d+)/(\d+)")
-    steps = {"camera / replay mask": "Detecting replays and camera changes",
-             "team tactics": "Classifying your team's tactics"}
+    ocr = re.compile(r"jersey OCR (\d+)/(\d+)")
+    steps = {"touches": (1, "Finding ball touches and player actions"),
+             "jersey OCR 0/": (2, "Reading our players' jersey numbers"),
+             "roster": (8, "Building the dynamic scene graph"),
+             "analysis done": (10, "Classifying your team's tactics")}
 
     def on_line(line):
         m = pat.search(line)
         if m:
             done, total = int(m.group(1)), max(1, int(m.group(2)))
-            progress.set("rendering", lo + 3 + (hi - lo - 3) * done / total,
+            progress.set("rendering", lo + 11 + (hi - lo - 11) * done / total,
                          f"Rendering annotated video: frame {done:,} of {total:,}")
             return
-        for key, msg in steps.items():
+        m = ocr.search(line)
+        if m and int(m.group(1)):
+            done, total = int(m.group(1)), max(1, int(m.group(2)))
+            progress.set("analyzing", lo + 2 + 6 * done / total,
+                         f"Reading our players' jersey numbers: frame {done:,} of {total:,}")
+            return
+        for key, (off, msg) in steps.items():
             if key in line:
-                progress.set("analyzing", lo + (1 if "camera" in key else 2), msg)
+                progress.set("analyzing", lo + off, msg)
 
-    progress.set("analyzing", lo, "Finding ball touches and opponent actions")
+    progress.set("analyzing", lo, "Finding players, ball touches and replays")
     with open(job_dir / "render.log", "a", encoding="utf-8") as log, \
             contextlib.redirect_stdout(_LineTap(log, on_line)):
-        summary = nr.render(str(cache), str(out))
-    stem = out.with_suffix("")
-    return out, summary, Path(f"{stem}_team_tactics.csv"), Path(f"{stem}_opponent_actions.csv")
+        tap = lambda msg: print(msg, flush=True)        # noqa: E731
+        st = dv.analyse(cache, dsg_dir, log=tap)
+        summ = dv.write_outputs(st, dsg_dir)
+        dv.render(st, out, log=tap, pic_dir=dsg_dir / "players")
+    fps, start, n = st["fps"], st["start"], st["n"]
 
-
-def read_outputs(tactics_csv: Path, opp_csv: Path, fps: float):
+    import team_tactics as tt
+    expl = {(e["start_s"], e["tactic"]): e for e in st["explanations"]}
     segments = []
-    with open(tactics_csv, newline="", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            segments.append({"tactic": r["tactic"], "start": float(r["start_s"]),
-                             # end_frame is inclusive: the segment lasts until the next frame
-                             "end": (int(r["end_frame"]) + 1) / fps,
-                             "start_frame": int(r["start_frame"]), "end_frame": int(r["end_frame"]),
-                             "confidence": float(r["mean_confidence"])})
-    events = []
-    with open(opp_csv, newline="", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            events.append({"time": int(r["frame"]) / fps, "frame": int(r["frame"]),
-                           "action": r["action"], "team": "opponent", "side": "far",
-                           "player_track_id": int(r["actor_track_id"])})
-    return segments, events
-
-
-def attach_players(segments: list, players_json: Path, out_dir: Path) -> list:
-    """Adds the 'why' (who made each tactic moment happen) to every segment and returns
-    the player-wise table. Player pictures are copied to output/players/."""
-    if not players_json.exists():
-        return []
-    data = json.loads(players_json.read_text(encoding="utf-8"))
-    expl = data.get("segments", [])
-    for seg in segments:
-        best = min(expl, key=lambda e: abs(e["start_s"] - seg["start"]), default=None)
-        if best and abs(best["start_s"] - seg["start"]) < 0.5 and best["tactic"] == seg["tactic"]:
-            seg["why"] = best["why"]
-            seg["credit"] = best.get("credit", [])
-            seg["fault"] = best.get("fault", [])
-    pics = players_json.with_name(players_json.stem.replace("_players", "") + "_players")
-    dst = out_dir / "players"
+    for a, b, v in tt._runs(st["lab"]):
+        if v < 0:
+            continue
+        seg = {"tactic": dv.CLASSES[v], "start": (start + a) / fps, "end": (start + b + 1) / fps,
+               "start_frame": start + a, "end_frame": start + b,
+               "confidence": round(float(st["prob"][a:b + 1, v].mean()), 4)}
+        e = expl.get((round((start + a) / fps, 2), seg["tactic"]))
+        if e:
+            seg.update(why=e["why"], credit=e["credit"], fault=e["fault"])
+        segments.append(seg)
+    events = [{"time": (start + e["f"]) / fps, "frame": start + e["f"], "action": e["label"],
+               "team": "opponent", "side": "far", "player_track_id": int(e["actor_id"])}
+              for e in st["events"] if e["team"] == dv.OPP and e["label"] in ("SERVE", "SPIKE", "BLOCK")]
+    players = st["player_stats"]
+    dst = job_dir / "output" / "players"
     dst.mkdir(parents=True, exist_ok=True)
-    players = data.get("players", [])
     for pl in players:
-        src = pics / f"player_{pl['id']}.jpg"
+        src = dsg_dir / "players" / f"player_{pl['id']}.jpg"
         if src.exists():
             shutil.copyfile(src, dst / src.name)
             pl["picture"] = src.name
-    return players
+    actions = [{"time": round(a["t"], 2), "frame": int(a["frame"]), "team": dv.TEAM_LABEL[a["team"]],
+                "player": a["player"], "jersey": a["jersey"], "track_id": a["track_id"],
+                "action": a["action"], "source": a["source"]} for a in st["actions"]]
+    share = Counter(dv.CLASSES[v] if v >= 0 else "no call" for v in st["lab"])
+    meta = st["meta"] or {}
+    return {"raw": out, "fps": fps, "frames": n, "segments": segments, "events": events,
+            "players": players, "actions": actions,
+            "frame_share": {k: round(v / n, 4) for k, v in share.items()},
+            "model": (f"Dynamic Scene Graph + {meta.get('arm', 'gru').upper()}, temperature-calibrated "
+                      f"(T = {meta.get('temperature', 1):.2f}; DSG/models/dsg_model.pt)"),
+            "dsg": {k: summ[k] for k in ("roster", "players", "edge_frames", "edge_rules")}}
 
 
 # ---------------------------------------------------------------- 4. encode
@@ -364,16 +387,12 @@ def run(job_dir: Path) -> dict:
     progress.set("detecting", 6, "Loading detection models")
     cache = run_extract(video, job_dir, start, seconds, imgsz, progress, 6, 62, pose_model)
 
-    raw, summary, tac_csv, opp_csv = render_video(cache, job_dir, progress, 62, 94)
-    fps = float(summary["fps"])
-    # team tactics: video caption + report; opponent SERVE/SPIKE/BLOCK: report only
-    segments, events = read_outputs(tac_csv, opp_csv, fps)
-    players = attach_players(segments, Path(str(tac_csv).replace("_team_tactics.csv", "_players.json")),
-                             job_dir / "output")
+    r = render_video(cache, job_dir, progress, 62, 94)
+    raw, fps = r["raw"], float(r["fps"])
     files = encode_outputs(raw, video, start, seconds, job_dir, progress, 94, 99)
 
     progress.set("reporting", 99, "Writing reports")
-    n_frames = int(summary["frames"])
+    n_frames = int(r["frames"])
     start_frame = int(round(start * fps))
     result = {
         "video": {**meta, "analysed_start": start_frame / fps,
@@ -381,12 +400,12 @@ def run(job_dir: Path) -> dict:
         "team": "near",
         "mode": params.get("mode", "accurate"),
         "court": {k: court.get(k) for k in ("method", "lines", "fit_rmse_px", "annotated", "venue")},
-        "events": events,
-        "tactics": {"model": "HistGradientBoosting, tactical_ml_v6.joblib (NEW_OUTPUTS/code/team_tactics.py)",
-                    "segments": segments,
-                    "frame_share": {k: float(v) for k, v in summary["tactics"].items()}},
+        "events": r["events"],
+        "tactics": {"model": r["model"], "segments": r["segments"], "frame_share": r["frame_share"]},
         "files": files,
-        "players": players,
+        "players": r["players"],
+        "player_actions": r["actions"],
+        "dsg": r["dsg"],
     }
     result["summary"] = reports.summarise(result)
     reports.write_all(result, job_dir / "output", params.get("original_name", video.name))

@@ -15,7 +15,8 @@ $tgz = Join-Path $env:USERPROFILE "vta_build\vta_app.tgz"
 tar -czf $tgz -C $stage .
 scp -i $Key $tgz "azureuser@${Ip}:/srv/vta/app/vta_app.tgz"
 scp -i $Key "$webapp\azure\docker-compose.yml" "$webapp\azure\Caddyfile" "azureuser@${Ip}:/srv/vta/"
-ssh -i $Key "azureuser@$Ip" "cd /srv/vta && rm -rf src && mkdir src && tar -xzf app/vta_app.tgz -C src && sudo docker compose up -d --build"
+# host network for the build: inside Docker's bridge network the TLS handshake to PyPI times out
+ssh -i $Key "azureuser@$Ip" "cd /srv/vta && rm -rf src && mkdir src && tar -xzf app/vta_app.tgz -C src && sudo docker build --network=host -t vta-app src && sudo docker compose up -d --no-build"
 
 # website (Vercel + volleyballanalyzer.dpdns.org) -> uploads go to the Azure server
 Push-Location $repo; python webapp\scripts\export_static.py; Pop-Location

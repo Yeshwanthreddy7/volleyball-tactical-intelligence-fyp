@@ -1,6 +1,7 @@
 # Hugging Face Space (Docker SDK): the full Volleyball Tactical Analysis app on a
 # free CPU Space. Built from a staging folder made by build_hf_space.py.
-FROM python:3.12-slim
+# bookworm = OpenSSL 3.0: the trixie image (OpenSSL 3.5, post-quantum TLS handshake) times out to PyPI from the Azure VM
+FROM python:3.12-slim-bookworm
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         fonts-dejavu-core libgl1 libglib2.0-0 && rm -rf /var/lib/apt/lists/*
@@ -17,8 +18,10 @@ ENV HOME=/home/user PATH=/home/user/.local/bin:$PATH PYTHONUNBUFFERED=1 \
 WORKDIR /home/user/app
 
 COPY --chown=user requirements-space.txt .
-RUN pip install --no-cache-dir --user torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu \
- && pip install --no-cache-dir --user -r requirements-space.txt
+RUN pip install --no-cache-dir --user --default-timeout=120 --retries 10 torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu \
+ && pip install --no-cache-dir --user --default-timeout=120 --retries 10 -r requirements-space.txt
+# EasyOCR detection + recognition weights baked into the image (jersey numbers)
+RUN python -c "import easyocr; easyocr.Reader(['en'], gpu=False, verbose=False)"
 
 COPY --chown=user . .
 

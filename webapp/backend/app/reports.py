@@ -115,15 +115,15 @@ def tactical_report_txt(result: dict, video_name: str) -> str:
     L += ["", THIN, "Notes",
           "  * All four tactics are reported, exactly as captioned in the annotated video.",
           "    Click a time to play the video from that moment.",
-          "  * On videos the model never saw, Coordinated Attack / Defense calls were right about",
-          "    85% of the time when confident; Delayed Support / Spacing Breakdown far less often",
-          "    (few training examples). Rows marked (*) are less reliable: check them by eye.",
-          "  * Model: the project's deployed HistGradientBoosting classifier (tactical_ml_v6.joblib).",
-          "    29-sample (about 1 s) windows of your team's six court positions, sliding every 1/3 s,",
-          "    balanced for class frequency, smoothed, with a minimum length of 0.8 s per call.",
-          "  * CONF. is the model's own probability for the called tactic (no minimum).",
-          "  * Leave-one-video-out accuracy of this model is 67.0% (macro F1 0.51) on 948 clips;",
-          "    treat short or low-confidence segments as indicative, not certain.",
+          "  * Model: a GRU over the full Dynamic Scene Graph (your players and the opponents in",
+          "    court metres, the ball, the net, typed edges: support, crowd, mark, at net, jump at",
+          "    net, possession) in 29-frame (about 1 s) windows sliding every 1/3 s, smoothed,",
+          "    with a minimum length of 0.8 s per call.",
+          "  * CONF. is the CALIBRATED probability (temperature scaling): a call shown at 70% was",
+          "    right about 70% of the time on videos the model never saw.",
+          "  * Leave-one-video-out on 946 re-detected clips: accuracy 72.8%, macro F1 0.62 (F1",
+          "    Coordinated Attack 0.87, Coordinated Defense 0.81, Delayed Support 0.48, Spacing",
+          "    Breakdown 0.33). Rows marked (*) are less reliable: check them by eye.",
           RULE]
     return "\r\n".join(L) + "\r\n"
 
@@ -165,7 +165,7 @@ def player_report_txt(result: dict, video_name: str) -> str:
           f"  {'PLAYER':<9}{'ON COURT':>9}{'DIST.':>8}{'TOP SPD':>10}{'ATTACKS':>9}{'DEFENCES':>10}"
           f"{'LATE':>6}{'GAPS':>6}{'IMPACT':>10}", THIN]
     for p in players:
-        L.append(f"  #{p['id']:<8}{p['seconds_on_court']:>8.0f}s{p['distance_m']:>7.0f}m{p['top_speed']:>7.1f}m/s"
+        L.append(f"  {p.get('label', '#%s' % p['id']):<9}{p['seconds_on_court']:>8.0f}s{p['distance_m']:>7.0f}m{p['top_speed']:>7.1f}m/s"
                  f"{p['attacks_driven']:>9}{p['defences_in']:>10}{p['late_reactions']:>6}{p['spacing_errors']:>6}"
                  f"{p['impact']:>10}")
     L += [THIN, "", "PLAYER BY PLAYER", THIN]
@@ -173,7 +173,7 @@ def player_report_txt(result: dict, video_name: str) -> str:
     for p in players[:8]:
         good = [g for g in segs if p["id"] in g.get("credit", []) and g["tactic"] == "Coordinated Attack"]
         bad = [g for g in segs if p["id"] in g.get("fault", [])]
-        L.append(f"  Player #{p['id']}  (impact {p['impact']}, {p['impact_score']:+.1f} per minute)")
+        L.append(f"  Player {p.get('label', '#%s' % p['id'])}  (impact {p['impact']}, {p['impact_score']:+.1f} per minute)")
         if good:
             L += _wrap("    Strength: drove the attack at " + ", ".join(ts(g["start"]) for g in good[:6]), 78, "      ")
         if bad:
@@ -182,8 +182,8 @@ def player_report_txt(result: dict, video_name: str) -> str:
             L.append("    No attack led and no fault recorded in this clip.")
         L.append("")
     L += [THIN, "Notes",
-          "  * PLAYER is the tracker number, not the shirt number; see the picture on the website.",
-          "    The tracker can occasionally swap numbers when two players cross.",
+          "  * PLAYER is the shirt number read from the player's back (#19). T<n> = the number",
+          "    could not be read, so the tracker number is shown; see the picture on the website.",
           "  * Attacks: times the player was one of the two fastest towards the net in a",
           "    Coordinated Attack. Late/Gaps: times named in Delayed Support / Spacing Breakdown",
           "    (those two calls are less reliable - check them in the video).",
@@ -193,8 +193,44 @@ def player_report_txt(result: dict, video_name: str) -> str:
     return "\r\n".join(L) + "\r\n"
 
 
+def player_actions_txt(result: dict, video_name: str) -> str:
+    """Who did what, and when: every detected action with the player's jersey number."""
+    acts = result.get("player_actions", [])
+    dsg = result.get("dsg", {})
+    roster = dsg.get("roster", {})
+    L = _header("OUR PLAYERS  -  JERSEY NUMBER, TIME, ACTION", result, video_name)
+    L += [f"  Our jersey numbers read: {', '.join('#%d' % n for n in roster.get('us', [])) or '-'}",
+          "", "TIMELINE  (times are positions in the original video)", THIN,
+          f"  {'#':>4}  {'TIME':<10} {'PLAYER':<7} {'ACTION':<12}", THIN]
+    if not acts:
+        L.append("  No action by our players was detected in the analysed part of the video.")
+    for i, a in enumerate(acts, 1):
+        L.append(f"  {i:>4}  {ts(a['time']):<10} {a['player']:<7} {a['action']:<12}")
+    L += ["", "ACTIONS PER PLAYER", THIN]
+    for p in dsg.get("players", []):
+        L.append(f"  {p['player']:<6} " + ", ".join(
+            f"{k} x{v}" for k, v in sorted(p["actions"].items(), key=lambda kv: -kv[1])))
+    L += ["", THIN, "Notes",
+          "  * Only our team (near side) is listed. PLAYER is the shirt number read from the",
+          "    player's back (EasyOCR, digits only); the opponent's actions are in opponent_report.txt.",
+          "    T<n> = the number could not be read; the tracker number is shown instead.",
+          "  * Ball-touch actions (SERVE, RECEPTION, SET, SPIKE, BLOCK, DIG, PASS, FREE BALL) come from",
+          "    sharp changes in the ball path next to a player and the volleyball touch order.",
+          "  * JUMP AT NET comes from the Dynamic Scene Graph: feet off the floor within 1.5 m of the net.",
+          RULE]
+    return "\r\n".join(L) + "\r\n"
+
+
 def write_all(result: dict, out_dir: Path, video_name: str) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
+    if result.get("player_actions") is not None:
+        (out_dir / "player_actions.txt").write_text(player_actions_txt(result, video_name), encoding="utf-8")
+        with open(out_dir / "player_actions.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["time", "seconds", "frame", "team", "player", "jersey", "action", "source"])
+            for a in result["player_actions"]:
+                w.writerow([ts(a["time"]), f"{a['time']:.2f}", a["frame"], a["team"], a["player"],
+                            a["jersey"] if a["jersey"] is not None else "", a["action"], a["source"]])
     (out_dir / "tactical_report.txt").write_text(tactical_report_txt(result, video_name), encoding="utf-8")
     (out_dir / "player_report.txt").write_text(player_report_txt(result, video_name), encoding="utf-8")
     (out_dir / "opponent_report.txt").write_text(opponent_report_txt(result, video_name), encoding="utf-8")

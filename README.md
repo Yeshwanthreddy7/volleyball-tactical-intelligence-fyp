@@ -100,7 +100,19 @@ Dead-ball and out-of-play windows are marked **Transition**. The opponent's **SE
 - **Honest evaluation** — every headline number is leave-one-video-out (LOVO): the test match is never seen in training.
 - **Provenance guard** — each model stores the extraction flags it was trained with; a mismatch at inference stops the run instead of producing confident wrong labels.
 - **Full-stack web app** — FastAPI + React + MongoDB, with upload, job queue, multi-quality video, reports, per-tactic clips, desktop app, Windows installer and cloud deployment.
-- **Reproducible** — `python reproduce.py` regenerates the metrics and fails if any reported property does not hold; 257 unit tests run in CI.
+- **Reproducible** — `python reproduce.py` regenerates the metrics and fails if any reported property does not hold; 281 unit tests run in CI.
+- **Dynamic Scene Graph (DSG)** — every frame becomes a graph of our players, the opponents, the ball and the net in court metres, with rule-typed edges (support, crowd, mark, at net, jump at net, possession, ball flow). A calibrated GRU reads the graph in time order. See [`DSG/README.md`](DSG/README.md).
+- **Jersey identity and "who did what"** — the shirt numbers of our players are read with OCR. Every action (serve, set, spike, block, dig, ...) is reported with its time and the jersey of the player who made it, in the video and in the reports.
+
+### Dynamic Scene Graph model (deployed on the website)
+
+Trained on all 946 usable clip videos of `fyp/dataset/`, which were re-detected with the website's own detectors. Leave-one-video-out, probabilities temperature-calibrated:
+
+| model | accuracy | macro-F1 | Delayed Support F1 | Spacing Breakdown F1 | ECE (calibrated) |
+|---|---|---|---|---|---|
+| **DSG + GRU, full graph** | 72.8% | **0.623** | **0.48** | 0.33 | 0.042 |
+| DSG + GRU, our team only | 70.9% | 0.587 | 0.43 | 0.26 | 0.061 |
+| HGB v6 features (previous site model) | 66.5% | 0.518 | 0.19 | 0.35 | 0.055 |
 
 ---
 

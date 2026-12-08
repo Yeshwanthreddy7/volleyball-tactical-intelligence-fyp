@@ -5,6 +5,19 @@ All notable changes to this project are listed here. The format follows [Keep a 
 ## [Unreleased]
 
 ### Added
+- Dynamic Scene Graph (`DSG/`). Each frame's graph has our players, the opponents, the ball and the net in court metres, with seven rule-typed edges and event features.
+- Graph exports for every video (`*_dsg_frames.jsonl.gz`).
+- Jersey identity for our team (`DSG/code/jersey.py`): EasyOCR on torso crops, track splitting on number changes, a roster vote, and a targeted re-read for the players behind our actions.
+- Player action timeline by shirt number (`player_actions.txt/.csv`, plus a website tab). The Players tab and the coach now name players by shirt number.
+- Full-graph tactic model, `DSG/models/dsg_model.pt`. It is a GRU trained on the re-detected clip videos (`extract_clips.py`, `train_dsg_full.py`). LOVO macro-F1 is 0.623 (HGB v6: 0.518), and probabilities are temperature-calibrated (ECE 0.042).
+- DSG-annotated videos for all 11 matches (`DSG/outputs/<video>/`; the mp4s are not committed).
+
+### Changed
+- The website engine runs the DSG pipeline. Its video shows the graph, jersey tags, action pop-ups and a side panel, and its tactics come from the calibrated GRU.
+- The Azure image uses `python:3.12-slim-bookworm` and builds with the host network: PyPI TLS timed out from the VM with OpenSSL 3.5.
+
+### Known issues
+- `videoplayback (2).mp4` is corrupt from 22:14 on, so 26 labelled clips (`labels.csv` rows 343–369) cannot be cut.
 - Hugging Face Space ([yeshwanthkumarreddy/volleyball-tactical-analysis](https://huggingface.co/spaces/yeshwanthkumarreddy/volleyball-tactical-analysis)): free static Space (`webapp/hf_static_space/`) that shows the live website.
 - Website walkthrough video (`docs/assets/ui_walkthrough.mp4`): screen recording of an upload, the live analysis and the results; linked from the README and shown first on the website's Demos page.
 - Always-on Azure analysis server: shared CPU Docker image (`webapp/hfspace/`) and one-command deploy script (`webapp/azure/deploy_azure.ps1`).

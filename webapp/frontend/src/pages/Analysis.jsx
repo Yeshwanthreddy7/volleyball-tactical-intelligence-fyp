@@ -218,7 +218,7 @@ function Results({ job, onDelete }) {
 
       <div style={{ marginTop: 28 }}>
         <div className="tabs">
-          {[["coach", "🧠 Coach assistant"], ["players", "👥 Players"], ["all", "All tactic moments"], ["tactical", "📄 Notepad: team tactics"], ["playersnote", "📄 Notepad: players"], ["actions", "📄 Notepad: opponent actions"], ["segments", "Segments with confidence"], ["court", "Court calibration"]].map(([k, l]) => (
+          {[["coach", "🧠 Coach assistant"], ["players", "👥 Players"], ["all", "All tactic moments"], ["tactical", "📄 Notepad: team tactics"], ["playersnote", "📄 Notepad: players"], ...(r.player_actions ? [["jersey", "📄 Notepad: who did what (jersey)"]] : []), ["actions", "📄 Notepad: opponent actions"], ["segments", "Segments with confidence"], ["court", "Court calibration"]].map(([k, l]) => (
             <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}</button>
           ))}
         </div>
@@ -236,6 +236,13 @@ function Results({ job, onDelete }) {
         {tab === "playersnote" && (
           <Notepad title="player_report.txt" url={fileUrl(job.id, "player_report.txt")} onSeek={seek}
             downloads={[{ label: "⬇ player_report.txt", href: fileUrl(job.id, "player_report.txt", true), primary: true }]} />
+        )}
+        {tab === "jersey" && (
+          <Notepad title="player_actions.txt" url={fileUrl(job.id, "player_actions.txt")} onSeek={seek}
+            downloads={[
+              { label: "⬇ player_actions.txt", href: fileUrl(job.id, "player_actions.txt", true), primary: true },
+              { label: "CSV", href: fileUrl(job.id, "player_actions.csv", true) },
+            ]} />
         )}
         {tab === "actions" && (
           <Notepad title="opponent_report.txt" url={fileUrl(job.id, "opponent_report.txt")} onSeek={seek}

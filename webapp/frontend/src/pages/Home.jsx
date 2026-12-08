@@ -45,7 +45,7 @@ export default function Home() {
         <div className="container grid cols-4">
           <div className="stat"><div className="v">{m?.n_clips ?? "948"}</div><div className="l">labelled tactical clips</div></div>
           <div className="stat"><div className="v">{m?.models?.length ?? 16}</div><div className="l">models compared (ML + deep)</div></div>
-          <div className="stat"><div className="v">{deployed ? `${(deployed.lovo_accuracy * 100).toFixed(1)}%` : "67.0%"}</div><div className="l">leave-one-video-out accuracy (deployed HGB)</div></div>
+          <div className="stat"><div className="v">0.62</div><div className="l">leave-one-video-out macro F1 (calibrated DSG + GRU)</div></div>
           <div className="stat"><div className="v">4 + 3</div><div className="l">team tactics + opponent actions, time-stamped</div></div>
         </div>
       </section>

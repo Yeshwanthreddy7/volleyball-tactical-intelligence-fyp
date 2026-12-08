@@ -119,17 +119,17 @@ def rule_summary(result: dict) -> str:
     if players:
         drivers = sorted([p for p in players if p["attacks_driven"]], key=lambda p: -p["attacks_driven"])[:2]
         if drivers:
-            L.append("Attack leaders: " + ", ".join(f"Player #{p['id']} ({p['attacks_driven']} attack{'s' if p['attacks_driven'] != 1 else ''} driven)" for p in drivers) + ".")
+            L.append("Attack leaders: " + ", ".join(f"Player {p.get('label', '#' + str(p['id']))} ({p['attacks_driven']} attack{'s' if p['attacks_driven'] != 1 else ''} driven)" for p in drivers) + ".")
         late = sorted([p for p in players if p["late_reactions"]], key=lambda p: -p["late_reactions"])[:2]
         if late:
-            L.append("Late reactions: " + ", ".join(f"Player #{p['id']} ({p['late_reactions']}x)" for p in late)
+            L.append("Late reactions: " + ", ".join(f"Player {p.get('label', '#' + str(p['id']))} ({p['late_reactions']}x)" for p in late)
                      + " - check ready position and first step.")
         gaps = sorted([p for p in players if p["spacing_errors"]], key=lambda p: -p["spacing_errors"])[:2]
         if gaps:
-            L.append("Spacing problems: " + ", ".join(f"Player #{p['id']} ({p['spacing_errors']}x)" for p in gaps)
+            L.append("Spacing problems: " + ", ".join(f"Player {p.get('label', '#' + str(p['id']))} ({p['spacing_errors']}x)" for p in gaps)
                      + " - check return to base after each touch.")
         busiest = max(players, key=lambda p: p["distance_m"])
-        L.append(f"Most work rate: Player #{busiest['id']} covered {busiest['distance_m']:.0f} m "
+        L.append(f"Most work rate: Player {busiest.get('label', '#' + str(busiest['id']))} covered {busiest['distance_m']:.0f} m "
                  f"(top speed {busiest['top_speed']:.1f} m/s).")
 
     worst = [g for g in segs if g["tactic"] in LESS_RELIABLE and g.get("why")][:3]
@@ -146,7 +146,7 @@ def rule_summary(result: dict) -> str:
     if sum(opp.values()):
         L.append(f"Opponent: {opp.get('SERVE', 0)} serves, {opp.get('SPIKE', 0)} spikes, {opp.get('BLOCK', 0)} blocks detected.")
     L.append("Note: Delayed Support and Spacing Breakdown calls are less reliable; check them in the video. "
-             "Player numbers are tracker numbers, not shirt numbers.")
+             "Players are named by shirt number (#19); T<n> means the number could not be read.")
     return "\n".join(L)
 
 
@@ -158,7 +158,7 @@ def rule_answer(result: dict, question: str) -> dict:
         p = player_view(result, int(m.group(1)))
         if not p:
             return {"answer": f"Player #{m.group(1)} was not one of your tracked players in this analysis.", "sources": []}
-        lines = [f"Player #{p['id']}: {p['seconds_on_court']:.0f} s on court, {p['distance_m']:.0f} m covered, "
+        lines = [f"Player {p.get('label', '#' + str(p['id']))}: {p['seconds_on_court']:.0f} s on court, {p['distance_m']:.0f} m covered, "
                  f"top speed {p['top_speed']:.1f} m/s. Drove {p['attacks_driven']} attacks, part of "
                  f"{p['defences_in']} defences, {p['late_reactions']} late reactions, {p['spacing_errors']} spacing errors "
                  f"(impact: {p['impact']})."]
@@ -200,7 +200,7 @@ Style:
 - Cite the video time (m:ss.s) and the player (Player #N) for every claim, so the coach can click and check.
 - When you recommend training, take it from search_coaching_knowledge and name the source.
 - Delayed Support and Spacing Breakdown calls are less reliable (about 1 in 4 correct on unseen videos); say so when they matter to your answer.
-- Player numbers are tracker numbers, not shirt numbers; the tracker can occasionally swap two players who cross.
+- Players are named by their shirt number (#19), read from the back of the shirt. T<n> means the number could not be read and the tracker number is shown instead.
 - If the data cannot answer the question, say so."""
 
 

@@ -16,3 +16,10 @@ pymongo==4.19.0
 python-multipart
 anthropic==2.8.0
 pywebview==6.2.1
+# Dynamic Scene Graph: jersey numbers. Pins keep numpy at 1.26.4 (newer shapely needs numpy 2)
+easyocr==1.7.2
+opencv-python-headless==4.10.0.84
+scikit-image==0.24.0
+shapely==2.0.7
+python-bidi==0.6.12
+pyclipper==1.4.0

@@ -1,6 +1,9 @@
 # Volleyball Tactical Analysis - Azure VM (CPU). Public: https://20-197-61-218.sslip.io
 services:
   app:
+    # built by deploy_azure.ps1 with `docker build --network=host -t vta-app src`:
+    # the VM's Docker bridge network times out on TLS to PyPI (2026-11-27)
+    image: vta-app
     build: ./src
     restart: always
     environment:
@@ -15,6 +18,8 @@ services:
       VTA_IMGSZ_FAST: "960"
       VTA_IMGSZ_ACCURATE: "960"
       VTA_BASEFRAME_SAMPLES: "150"
+      # jersey OCR on CPU: 2 readings per second (the GPU laptop uses 5)
+      VTA_JERSEY_READS_PER_S: "2"
       # coach assistant AI layer: put ANTHROPIC_API_KEY=... in /srv/vta/.env (never in git)
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     volumes:

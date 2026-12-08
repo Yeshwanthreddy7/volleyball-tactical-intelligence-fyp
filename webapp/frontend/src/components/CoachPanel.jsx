@@ -124,7 +124,7 @@ export function PlayersPanel({ jobId, players, segments, onSeek }) {
   return (
     <div>
       <p className="small muted" style={{ marginTop: 0 }}>
-        Player numbers are tracker numbers (not shirt numbers) - use the picture to recognise each player.
+        Players are named by shirt number (#19); T&lt;n&gt; = number not read, use the picture to recognise them.
         Attacks = drove a Coordinated Attack; Late / Gaps = named in Delayed Support / Spacing Breakdown (less reliable, check in the video).
       </p>
       <div className="grid cols-3">
@@ -135,10 +135,10 @@ export function PlayersPanel({ jobId, players, segments, onSeek }) {
             <div key={p.id} className="card player-card">
               <div className="row" style={{ alignItems: "flex-start", gap: 14 }}>
                 {p.picture
-                  ? <img src={apiUrl(`/api/analyses/${jobId}/players/${p.picture}`)} alt={`Player #${p.id}`} className="player-pic" />
-                  : <div className="player-pic empty">#{p.id}</div>}
+                  ? <img src={apiUrl(`/api/analyses/${jobId}/players/${p.picture}`)} alt={`Player ${p.label || "#" + p.id}`} className="player-pic" />
+                  : <div className="player-pic empty">{p.label || "#" + p.id}</div>}
                 <div style={{ flex: 1 }}>
-                  <div className="row"><h3 style={{ margin: 0 }}>Player #{p.id}</h3><span className="spacer" />
+                  <div className="row"><h3 style={{ margin: 0 }}>Player {p.label || "#" + p.id}</h3><span className="spacer" />
                     <span className={`pill ${p.impact === "positive" ? "ok" : p.impact === "negative" ? "warn" : ""}`}>{p.impact}</span></div>
                   <div className="small muted">{p.seconds_on_court.toFixed(0)} s on court · {p.distance_m.toFixed(0)} m · top {p.top_speed.toFixed(1)} m/s</div>
                   <div className="kpis">

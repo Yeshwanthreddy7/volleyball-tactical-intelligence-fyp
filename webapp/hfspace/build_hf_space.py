@@ -26,9 +26,11 @@ FILES = [
     "BASEFRAMES/_contact_sheet.png", "lovo_metrics_chart.png", "train_test_split_chart.png",
     "ALL_13_MODELS/README.md", "BINARY_ATTACK_DEFENSE/README.md", "FINALE_OUTPUTS/README.md",
     "PANEL_REVIEW/README.md", "webapp/backend/requirements.txt",
+    "DSG/models/dsg_model.pt", "DSG/models/dsg_model_meta.json", "DSG/results/lovo_results.json",
+    "DSG/README.md",
 ]
 GLOBS = [
-    ("NEW_OUTPUTS/code", "*.py"), ("fyp", "*.py"), ("BASEFRAMES", "*.py"),
+    ("NEW_OUTPUTS/code", "*.py"), ("DSG/code", "*.py"), ("fyp", "*.py"), ("BASEFRAMES", "*.py"),
     ("BASEFRAMES/corner_court_detection/labels", "*.json"), ("BASEFRAMES/base_frame", "*.png"),
     ("webapp/backend/app/coach_kb", "*.md"), (".", "*.md"), ("docs", "*.md"),
     ("figures_atlas", "**/*"), ("figures_perclass_f1", "*"), ("figures_workflow", "*"),
@@ -75,7 +77,9 @@ def stage(out: Path) -> None:
             put(p)
     shutil.copy2(HERE / "Dockerfile", out / "Dockerfile")
     reqs = (WEBAPP / "installer" / "requirements-desktop.txt").read_text(encoding="utf-8")
-    reqs = "\n".join(l for l in reqs.splitlines() if not l.startswith("pywebview"))
+    # no desktop window; headless OpenCV only (EasyOCR needs it, two cv2 wheels conflict)
+    reqs = "\n".join(l for l in reqs.splitlines()
+                     if not l.startswith("pywebview") and not l.startswith("opencv-python=="))
     (out / "requirements-space.txt").write_text(reqs + "\n", encoding="utf-8")
     shutil.copy2(REPO / "README.md", out / "PROJECT_README.md")
     (out / "README.md").write_text(README, encoding="utf-8")
