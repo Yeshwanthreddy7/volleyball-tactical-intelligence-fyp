@@ -1,0 +1,7 @@
+# large or regenerable artefacts (rebuild with code/extract_clips.py / dsg_video.py)
+outputs/*/*_dsg_state.pkl
+outputs/*/*.jpg
+results/clip_detections.pkl
+logs/
+# superseded first model (events_hgb, CSV smoke run)
+models/dsg_model.joblib

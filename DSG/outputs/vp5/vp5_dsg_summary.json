@@ -1,0 +1,1272 @@
+{
+ "video": "videoplayback (5).mp4",
+ "fps": 50.0,
+ "analysed_s": [
+  0.0,
+  300.0
+ ],
+ "roster": {
+  "us": [
+   1,
+   2,
+   4,
+   6,
+   16,
+   18
+  ]
+ },
+ "edge_rules": {
+  "SUPPORT": "two team-mates within 3 m of each other (and not crowding)",
+  "CROWD": "two team-mates closer than 1 m",
+  "MARK": "an attacker and a blocker facing each other across the net: both within 3 m of the net and less than 1.5 m apart sideways",
+  "AT_NET": "a player within 1.5 m of the net",
+  "JUMP_AT_NET": "a player at the net whose feet leave the floor (attack or block jump)",
+  "POSSESSION": "the ball is within reach of this player (the ball-nearest player)",
+  "BALL_FLOW": "the ball went from this player's touch to the next player's touch"
+ },
+ "edge_frames": {
+  "SUPPORT": 80739,
+  "MARK": 18408,
+  "AT_NET": 30643,
+  "POSSESSION": 4913,
+  "CROWD": 12095,
+  "BALL_FLOW": 3666,
+  "JUMP_AT_NET": 450
+ },
+ "tactic_model": {
+  "arm": "gru",
+  "feature_set": "full",
+  "temperature": 1.4490679763816428,
+  "classes": [
+   "Coordinated Attack",
+   "Coordinated Defense",
+   "Delayed Support",
+   "Spacing Breakdown"
+  ],
+  "features": [
+   "n_visible",
+   "centroid_x",
+   "centroid_y",
+   "spread_x",
+   "spread_y",
+   "hull_area",
+   "mean_pair_m",
+   "min_pair_m",
+   "max_nn_m",
+   "n_support",
+   "n_crowd",
+   "n_isolated",
+   "n_at_net",
+   "n_front",
+   "n_back",
+   "ball_visible",
+   "ball_x",
+   "ball_y",
+   "ball_gap",
+   "ball_owner_depth",
+   "ball_speed",
+   "mean_speed",
+   "top2_speed",
+   "bottom4_speed",
+   "mean_vy",
+   "coherence",
+   "ev_support_birth",
+   "ev_support_death",
+   "ev_crowd_birth",
+   "ev_at_net_birth",
+   "ev_possession_change",
+   "ev_ball_turn",
+   "opp_n",
+   "opp_cx",
+   "opp_cy",
+   "opp_spread_x",
+   "n_mark",
+   "n_at_net_us",
+   "n_at_net_opp",
+   "n_jump_us",
+   "n_jump_opp",
+   "possession",
+   "min_cross_net_m",
+   "ev_possession_flip",
+   "ev_mark_birth"
+  ],
+  "lovo_accuracy": 0.728042328042328,
+  "lovo_macro_f1": 0.6226227333038479,
+  "lovo_ece_calibrated": 0.041572294451400336,
+  "trained_on": "re-detected clip videos (fyp/dataset)"
+ },
+ "tactic_segments": [
+  {
+   "start_s": 2.34,
+   "end_s": 8.5,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.762
+  },
+  {
+   "start_s": 8.5,
+   "end_s": 11.06,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.452
+  },
+  {
+   "start_s": 11.06,
+   "end_s": 16.82,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.612
+  },
+  {
+   "start_s": 16.82,
+   "end_s": 18.58,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.689
+  },
+  {
+   "start_s": 18.58,
+   "end_s": 20.08,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.506
+  },
+  {
+   "start_s": 20.08,
+   "end_s": 20.88,
+   "tactic": "Spacing Breakdown",
+   "calibrated_probability": 0.393
+  },
+  {
+   "start_s": 20.88,
+   "end_s": 22.32,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.49
+  },
+  {
+   "start_s": 22.32,
+   "end_s": 23.76,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.43
+  },
+  {
+   "start_s": 26.52,
+   "end_s": 33.82,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.569
+  },
+  {
+   "start_s": 33.82,
+   "end_s": 35.18,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.565
+  },
+  {
+   "start_s": 35.18,
+   "end_s": 39.52,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.659
+  },
+  {
+   "start_s": 39.52,
+   "end_s": 40.74,
+   "tactic": "Spacing Breakdown",
+   "calibrated_probability": 0.367
+  },
+  {
+   "start_s": 40.74,
+   "end_s": 41.6,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.456
+  },
+  {
+   "start_s": 41.6,
+   "end_s": 43.86,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.65
+  },
+  {
+   "start_s": 43.86,
+   "end_s": 46.26,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.577
+  },
+  {
+   "start_s": 46.26,
+   "end_s": 47.52,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.498
+  },
+  {
+   "start_s": 47.52,
+   "end_s": 56.34,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.592
+  },
+  {
+   "start_s": 56.34,
+   "end_s": 60.32,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.675
+  },
+  {
+   "start_s": 60.32,
+   "end_s": 66.46,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.48
+  },
+  {
+   "start_s": 66.46,
+   "end_s": 67.32,
+   "tactic": "Spacing Breakdown",
+   "calibrated_probability": 0.396
+  },
+  {
+   "start_s": 67.32,
+   "end_s": 72.04,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.58
+  },
+  {
+   "start_s": 72.04,
+   "end_s": 78.86,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.709
+  },
+  {
+   "start_s": 78.86,
+   "end_s": 80.14,
+   "tactic": "Spacing Breakdown",
+   "calibrated_probability": 0.447
+  },
+  {
+   "start_s": 80.14,
+   "end_s": 84.06,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.633
+  },
+  {
+   "start_s": 84.06,
+   "end_s": 85.6,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.647
+  },
+  {
+   "start_s": 85.6,
+   "end_s": 87.3,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.506
+  },
+  {
+   "start_s": 87.3,
+   "end_s": 92.92,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.73
+  },
+  {
+   "start_s": 94.8,
+   "end_s": 100.22,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.79
+  },
+  {
+   "start_s": 100.22,
+   "end_s": 102.2,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.682
+  },
+  {
+   "start_s": 102.2,
+   "end_s": 105.6,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.591
+  },
+  {
+   "start_s": 105.6,
+   "end_s": 106.76,
+   "tactic": "Spacing Breakdown",
+   "calibrated_probability": 0.386
+  },
+  {
+   "start_s": 106.76,
+   "end_s": 110.38,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.503
+  },
+  {
+   "start_s": 110.38,
+   "end_s": 113.02,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.536
+  },
+  {
+   "start_s": 113.02,
+   "end_s": 114.74,
+   "tactic": "Spacing Breakdown",
+   "calibrated_probability": 0.56
+  },
+  {
+   "start_s": 114.74,
+   "end_s": 119.98,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.709
+  },
+  {
+   "start_s": 119.98,
+   "end_s": 121.86,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.665
+  },
+  {
+   "start_s": 121.86,
+   "end_s": 123.64,
+   "tactic": "Spacing Breakdown",
+   "calibrated_probability": 0.457
+  },
+  {
+   "start_s": 123.64,
+   "end_s": 125.3,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.445
+  },
+  {
+   "start_s": 125.3,
+   "end_s": 127.54,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.465
+  },
+  {
+   "start_s": 127.54,
+   "end_s": 129.48,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.577
+  },
+  {
+   "start_s": 129.48,
+   "end_s": 131.76,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.573
+  },
+  {
+   "start_s": 131.76,
+   "end_s": 133.48,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.557
+  },
+  {
+   "start_s": 133.48,
+   "end_s": 134.34,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.437
+  },
+  {
+   "start_s": 134.34,
+   "end_s": 137.04,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.566
+  },
+  {
+   "start_s": 137.04,
+   "end_s": 140.28,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.77
+  },
+  {
+   "start_s": 140.28,
+   "end_s": 142.92,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.509
+  },
+  {
+   "start_s": 142.92,
+   "end_s": 144.08,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.336
+  },
+  {
+   "start_s": 144.08,
+   "end_s": 145.92,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.56
+  },
+  {
+   "start_s": 145.92,
+   "end_s": 147.24,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.442
+  },
+  {
+   "start_s": 147.24,
+   "end_s": 150.88,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.657
+  },
+  {
+   "start_s": 150.88,
+   "end_s": 153.38,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.577
+  },
+  {
+   "start_s": 153.38,
+   "end_s": 158.44,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.699
+  },
+  {
+   "start_s": 158.44,
+   "end_s": 160.52,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.62
+  },
+  {
+   "start_s": 160.52,
+   "end_s": 164.92,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.741
+  },
+  {
+   "start_s": 164.92,
+   "end_s": 166.86,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.492
+  },
+  {
+   "start_s": 166.86,
+   "end_s": 171.06,
+   "tactic": "Spacing Breakdown",
+   "calibrated_probability": 0.49
+  },
+  {
+   "start_s": 171.06,
+   "end_s": 172.68,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.571
+  },
+  {
+   "start_s": 172.68,
+   "end_s": 178.08,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.686
+  },
+  {
+   "start_s": 178.08,
+   "end_s": 179.9,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.674
+  },
+  {
+   "start_s": 179.9,
+   "end_s": 183.08,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.557
+  },
+  {
+   "start_s": 183.08,
+   "end_s": 185.16,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.491
+  },
+  {
+   "start_s": 188.38,
+   "end_s": 189.34,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.413
+  },
+  {
+   "start_s": 189.34,
+   "end_s": 192.9,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.475
+  },
+  {
+   "start_s": 192.9,
+   "end_s": 194.78,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.422
+  },
+  {
+   "start_s": 198.56,
+   "end_s": 204.56,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.625
+  },
+  {
+   "start_s": 204.56,
+   "end_s": 206.02,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.518
+  },
+  {
+   "start_s": 206.02,
+   "end_s": 207.78,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.606
+  },
+  {
+   "start_s": 207.78,
+   "end_s": 209.0,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.473
+  },
+  {
+   "start_s": 209.0,
+   "end_s": 211.8,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.47
+  },
+  {
+   "start_s": 211.8,
+   "end_s": 212.92,
+   "tactic": "Spacing Breakdown",
+   "calibrated_probability": 0.511
+  },
+  {
+   "start_s": 214.2,
+   "end_s": 218.48,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.723
+  },
+  {
+   "start_s": 218.48,
+   "end_s": 220.62,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.523
+  },
+  {
+   "start_s": 220.62,
+   "end_s": 224.24,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.614
+  },
+  {
+   "start_s": 224.24,
+   "end_s": 226.12,
+   "tactic": "Spacing Breakdown",
+   "calibrated_probability": 0.565
+  },
+  {
+   "start_s": 226.12,
+   "end_s": 229.36,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.676
+  },
+  {
+   "start_s": 229.36,
+   "end_s": 230.96,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.672
+  },
+  {
+   "start_s": 230.96,
+   "end_s": 232.7,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.471
+  },
+  {
+   "start_s": 236.44,
+   "end_s": 240.4,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.639
+  },
+  {
+   "start_s": 240.4,
+   "end_s": 242.3,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.595
+  },
+  {
+   "start_s": 242.3,
+   "end_s": 246.24,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.692
+  },
+  {
+   "start_s": 246.24,
+   "end_s": 247.88,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.506
+  },
+  {
+   "start_s": 247.88,
+   "end_s": 251.06,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.684
+  },
+  {
+   "start_s": 251.06,
+   "end_s": 253.22,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.642
+  },
+  {
+   "start_s": 253.22,
+   "end_s": 256.4,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.678
+  },
+  {
+   "start_s": 256.4,
+   "end_s": 261.9,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.656
+  },
+  {
+   "start_s": 263.74,
+   "end_s": 268.0,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.706
+  },
+  {
+   "start_s": 268.0,
+   "end_s": 269.82,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.526
+  },
+  {
+   "start_s": 275.42,
+   "end_s": 282.94,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.713
+  },
+  {
+   "start_s": 284.04,
+   "end_s": 286.12,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.672
+  },
+  {
+   "start_s": 286.12,
+   "end_s": 287.84,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.442
+  },
+  {
+   "start_s": 287.84,
+   "end_s": 289.26,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.527
+  },
+  {
+   "start_s": 289.26,
+   "end_s": 290.9,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.477
+  },
+  {
+   "start_s": 290.9,
+   "end_s": 291.76,
+   "tactic": "Spacing Breakdown",
+   "calibrated_probability": 0.411
+  },
+  {
+   "start_s": 291.76,
+   "end_s": 292.64,
+   "tactic": "Coordinated Attack",
+   "calibrated_probability": 0.445
+  },
+  {
+   "start_s": 292.64,
+   "end_s": 295.56,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.443
+  },
+  {
+   "start_s": 296.58,
+   "end_s": 299.7,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.798
+  }
+ ],
+ "players": [
+  {
+   "player": "#1",
+   "team": "us",
+   "actions": {
+    "JUMP AT NET": 5,
+    "SPIKE": 4,
+    "SET": 3,
+    "FREE BALL": 1,
+    "PASS": 2
+   },
+   "timeline": [
+    [
+     31.14,
+     "JUMP AT NET"
+    ],
+    [
+     39.34,
+     "SPIKE"
+    ],
+    [
+     43.3,
+     "SPIKE"
+    ],
+    [
+     100.26,
+     "SET"
+    ],
+    [
+     111.38,
+     "SET"
+    ],
+    [
+     129.84,
+     "FREE BALL"
+    ],
+    [
+     157.02,
+     "SET"
+    ],
+    [
+     164.48,
+     "JUMP AT NET"
+    ],
+    [
+     176.88,
+     "SPIKE"
+    ],
+    [
+     180.02,
+     "JUMP AT NET"
+    ],
+    [
+     199.86,
+     "PASS"
+    ],
+    [
+     231.18,
+     "SPIKE"
+    ],
+    [
+     250.22,
+     "JUMP AT NET"
+    ],
+    [
+     251.84,
+     "JUMP AT NET"
+    ],
+    [
+     264.86,
+     "PASS"
+    ]
+   ]
+  },
+  {
+   "player": "#16",
+   "team": "us",
+   "actions": {
+    "SPIKE": 7,
+    "SET": 4,
+    "DIG": 2,
+    "PASS": 8,
+    "FREE BALL": 1,
+    "RECEPTION": 2,
+    "JUMP AT NET": 1
+   },
+   "timeline": [
+    [
+     9.18,
+     "SPIKE"
+    ],
+    [
+     17.56,
+     "SPIKE"
+    ],
+    [
+     33.96,
+     "SPIKE"
+    ],
+    [
+     42.04,
+     "SET"
+    ],
+    [
+     55.12,
+     "DIG"
+    ],
+    [
+     84.54,
+     "SET"
+    ],
+    [
+     84.76,
+     "SPIKE"
+    ],
+    [
+     120.4,
+     "SET"
+    ],
+    [
+     141.74,
+     "PASS"
+    ],
+    [
+     142.1,
+     "PASS"
+    ],
+    [
+     142.4,
+     "PASS"
+    ],
+    [
+     142.66,
+     "PASS"
+    ],
+    [
+     142.96,
+     "PASS"
+    ],
+    [
+     143.18,
+     "PASS"
+    ],
+    [
+     143.42,
+     "PASS"
+    ],
+    [
+     143.72,
+     "PASS"
+    ],
+    [
+     143.94,
+     "FREE BALL"
+    ],
+    [
+     158.82,
+     "SPIKE"
+    ],
+    [
+     165.06,
+     "DIG"
+    ],
+    [
+     166.54,
+     "SPIKE"
+    ],
+    [
+     208.34,
+     "RECEPTION"
+    ],
+    [
+     229.88,
+     "SET"
+    ],
+    [
+     256.68,
+     "SPIKE"
+    ],
+    [
+     290.34,
+     "JUMP AT NET"
+    ],
+    [
+     297.8,
+     "RECEPTION"
+    ]
+   ]
+  },
+  {
+   "player": "#18",
+   "team": "us",
+   "actions": {
+    "DIG": 4,
+    "SPIKE": 3,
+    "JUMP AT NET": 6,
+    "PASS": 1,
+    "SET": 2,
+    "FREE BALL": 2
+   },
+   "timeline": [
+    [
+     7.28,
+     "DIG"
+    ],
+    [
+     14.5,
+     "SPIKE"
+    ],
+    [
+     35.2,
+     "JUMP AT NET"
+    ],
+    [
+     58.54,
+     "PASS"
+    ],
+    [
+     61.58,
+     "SPIKE"
+    ],
+    [
+     70.1,
+     "DIG"
+    ],
+    [
+     90.26,
+     "SET"
+    ],
+    [
+     109.7,
+     "SET"
+    ],
+    [
+     156.26,
+     "JUMP AT NET"
+    ],
+    [
+     160.22,
+     "JUMP AT NET"
+    ],
+    [
+     164.44,
+     "JUMP AT NET"
+    ],
+    [
+     168.2,
+     "JUMP AT NET"
+    ],
+    [
+     192.44,
+     "FREE BALL"
+    ],
+    [
+     208.74,
+     "FREE BALL"
+    ],
+    [
+     215.2,
+     "SPIKE"
+    ],
+    [
+     219.32,
+     "DIG"
+    ],
+    [
+     230.62,
+     "JUMP AT NET"
+    ],
+    [
+     290.24,
+     "DIG"
+    ]
+   ]
+  },
+  {
+   "player": "#2",
+   "team": "us",
+   "actions": {
+    "SET": 2,
+    "JUMP AT NET": 1
+   },
+   "timeline": [
+    [
+     149.34,
+     "SET"
+    ],
+    [
+     151.9,
+     "JUMP AT NET"
+    ],
+    [
+     244.34,
+     "SET"
+    ]
+   ]
+  },
+  {
+   "player": "#4",
+   "team": "us",
+   "actions": {
+    "SET": 4,
+    "PASS": 2,
+    "JUMP AT NET": 17,
+    "SPIKE": 5,
+    "DIG": 1,
+    "BLOCK": 1,
+    "FREE BALL": 1
+   },
+   "timeline": [
+    [
+     31.3,
+     "SET"
+    ],
+    [
+     31.82,
+     "PASS"
+    ],
+    [
+     39.32,
+     "JUMP AT NET"
+    ],
+    [
+     54.16,
+     "JUMP AT NET"
+    ],
+    [
+     56.52,
+     "JUMP AT NET"
+    ],
+    [
+     56.74,
+     "SPIKE"
+    ],
+    [
+     57.6,
+     "JUMP AT NET"
+    ],
+    [
+     59.84,
+     "PASS"
+    ],
+    [
+     60.02,
+     "JUMP AT NET"
+    ],
+    [
+     73.72,
+     "JUMP AT NET"
+    ],
+    [
+     86.64,
+     "JUMP AT NET"
+    ],
+    [
+     88.68,
+     "JUMP AT NET"
+    ],
+    [
+     90.14,
+     "JUMP AT NET"
+    ],
+    [
+     100.3,
+     "JUMP AT NET"
+    ],
+    [
+     113.1,
+     "SPIKE"
+    ],
+    [
+     120.76,
+     "JUMP AT NET"
+    ],
+    [
+     129.0,
+     "SET"
+    ],
+    [
+     136.0,
+     "DIG"
+    ],
+    [
+     137.38,
+     "SET"
+    ],
+    [
+     137.6,
+     "SPIKE"
+    ],
+    [
+     238.56,
+     "BLOCK"
+    ],
+    [
+     240.92,
+     "JUMP AT NET"
+    ],
+    [
+     246.12,
+     "FREE BALL"
+    ],
+    [
+     252.58,
+     "SPIKE"
+    ],
+    [
+     254.94,
+     "SET"
+    ],
+    [
+     256.96,
+     "JUMP AT NET"
+    ],
+    [
+     267.26,
+     "JUMP AT NET"
+    ],
+    [
+     268.42,
+     "JUMP AT NET"
+    ],
+    [
+     277.28,
+     "JUMP AT NET"
+    ],
+    [
+     279.0,
+     "SPIKE"
+    ],
+    [
+     280.84,
+     "JUMP AT NET"
+    ]
+   ]
+  },
+  {
+   "player": "#6",
+   "team": "us",
+   "actions": {
+    "FREE BALL": 3,
+    "PASS": 7
+   },
+   "timeline": [
+    [
+     79.04,
+     "FREE BALL"
+    ],
+    [
+     90.96,
+     "FREE BALL"
+    ],
+    [
+     100.88,
+     "PASS"
+    ],
+    [
+     101.22,
+     "PASS"
+    ],
+    [
+     101.98,
+     "PASS"
+    ],
+    [
+     102.24,
+     "PASS"
+    ],
+    [
+     103.7,
+     "PASS"
+    ],
+    [
+     104.06,
+     "PASS"
+    ],
+    [
+     104.32,
+     "PASS"
+    ],
+    [
+     104.82,
+     "FREE BALL"
+    ]
+   ]
+  },
+  {
+   "player": "T1692",
+   "team": "us",
+   "actions": {
+    "PASS": 1
+   },
+   "timeline": [
+    [
+     77.18,
+     "PASS"
+    ]
+   ]
+  },
+  {
+   "player": "T2690",
+   "team": "us",
+   "actions": {
+    "SPIKE": 1
+   },
+   "timeline": [
+    [
+     121.44,
+     "SPIKE"
+    ]
+   ]
+  },
+  {
+   "player": "T2947",
+   "team": "us",
+   "actions": {
+    "SET": 1,
+    "PASS": 1
+   },
+   "timeline": [
+    [
+     140.86,
+     "SET"
+    ],
+    [
+     141.4,
+     "PASS"
+    ]
+   ]
+  },
+  {
+   "player": "T3268",
+   "team": "us",
+   "actions": {
+    "SPIKE": 1
+   },
+   "timeline": [
+    [
+     152.46,
+     "SPIKE"
+    ]
+   ]
+  },
+  {
+   "player": "T334",
+   "team": "us",
+   "actions": {
+    "JUMP AT NET": 1
+   },
+   "timeline": [
+    [
+     18.84,
+     "JUMP AT NET"
+    ]
+   ]
+  },
+  {
+   "player": "T3340",
+   "team": "us",
+   "actions": {
+    "SET": 1
+   },
+   "timeline": [
+    [
+     151.7,
+     "SET"
+    ]
+   ]
+  },
+  {
+   "player": "T4114",
+   "team": "us",
+   "actions": {
+    "RECEPTION": 1
+   },
+   "timeline": [
+    [
+     191.76,
+     "RECEPTION"
+    ]
+   ]
+  },
+  {
+   "player": "T587",
+   "team": "us",
+   "actions": {
+    "JUMP AT NET": 1
+   },
+   "timeline": [
+    [
+     34.74,
+     "JUMP AT NET"
+    ]
+   ]
+  }
+ ]
+}

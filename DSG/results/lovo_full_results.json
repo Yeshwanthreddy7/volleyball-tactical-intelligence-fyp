@@ -1,0 +1,240 @@
+{
+ "n_clips_test": 945,
+ "n_clips_train_only": 1,
+ "skipped": [
+  "ACTIONS/Coordinated_Defense/vp10_clip20525.mp4",
+  "ACTIONS/Spacing_Breakdown/vp10_clip18360.mp4",
+  "Coordinated_Attack/videoplayback (2)_clip_344.mp4",
+  "Coordinated_Attack/videoplayback (2)_clip_347.mp4",
+  "Coordinated_Attack/videoplayback (2)_clip_348.mp4",
+  "Coordinated_Attack/videoplayback (2)_clip_354.mp4",
+  "Coordinated_Attack/videoplayback (2)_clip_361.mp4",
+  "Coordinated_Attack/videoplayback (2)_clip_363.mp4",
+  "Coordinated_Attack/videoplayback (2)_clip_364.mp4",
+  "Coordinated_Defense/videoplayback (2)_clip_345.mp4",
+  "Coordinated_Defense/videoplayback (2)_clip_350.mp4",
+  "Coordinated_Defense/videoplayback (2)_clip_351.mp4",
+  "Coordinated_Defense/videoplayback (2)_clip_352.mp4",
+  "Coordinated_Defense/videoplayback (2)_clip_353.mp4",
+  "Coordinated_Defense/videoplayback (2)_clip_355.mp4",
+  "Coordinated_Defense/videoplayback (2)_clip_356.mp4",
+  "Coordinated_Defense/videoplayback (2)_clip_358.mp4",
+  "Coordinated_Defense/videoplayback (2)_clip_359.mp4",
+  "Coordinated_Defense/videoplayback (2)_clip_365.mp4",
+  "Coordinated_Defense/videoplayback (2)_clip_366.mp4",
+  "Coordinated_Defense/videoplayback (2)_clip_367.mp4",
+  "Coordinated_Defense/videoplayback (2)_clip_368.mp4",
+  "Coordinated_Defense/videoplayback (2)_clip_369.mp4",
+  "Delayed_Support/videoplayback (2)_clip_360.mp4",
+  "Spacing_Breakdown/videoplayback (2)_clip_343.mp4",
+  "Spacing_Breakdown/videoplayback (2)_clip_349.mp4",
+  "Spacing_Breakdown/videoplayback (2)_clip_357.mp4",
+  "Spacing_Breakdown/videoplayback (2)_clip_362.mp4"
+ ],
+ "features": [
+  "n_visible",
+  "centroid_x",
+  "centroid_y",
+  "spread_x",
+  "spread_y",
+  "hull_area",
+  "mean_pair_m",
+  "min_pair_m",
+  "max_nn_m",
+  "n_support",
+  "n_crowd",
+  "n_isolated",
+  "n_at_net",
+  "n_front",
+  "n_back",
+  "ball_visible",
+  "ball_x",
+  "ball_y",
+  "ball_gap",
+  "ball_owner_depth",
+  "ball_speed",
+  "mean_speed",
+  "top2_speed",
+  "bottom4_speed",
+  "mean_vy",
+  "coherence",
+  "ev_support_birth",
+  "ev_support_death",
+  "ev_crowd_birth",
+  "ev_at_net_birth",
+  "ev_possession_change",
+  "ev_ball_turn",
+  "opp_n",
+  "opp_cx",
+  "opp_cy",
+  "opp_spread_x",
+  "n_mark",
+  "n_at_net_us",
+  "n_at_net_opp",
+  "n_jump_us",
+  "n_jump_opp",
+  "possession",
+  "min_cross_net_m",
+  "ev_possession_flip",
+  "ev_mark_birth"
+ ],
+ "arms": {
+  "events_hgb_base": {
+   "raw": {
+    "nll": 0.9326010816228947,
+    "brier": 0.4053795750400186,
+    "ece": 0.1420709823983682
+   },
+   "calibrated": {
+    "nll": 0.7226712758684364,
+    "brier": 0.3718472120485513,
+    "ece": 0.03141640248819696
+   },
+   "accuracy": 0.7417989417989418,
+   "balanced_accuracy": 0.5689537909354712,
+   "macro_f1": 0.565071711290059,
+   "per_class_f1": {
+    "Coordinated Attack": 0.8865153538050734,
+    "Coordinated Defense": 0.8229166666666666,
+    "Delayed Support": 0.37438423645320196,
+    "Spacing Breakdown": 0.17647058823529413
+   },
+   "per_video_accuracy": {
+    "usa": 0.6687898089171974,
+    "videoplayback": 0.8153846153846154,
+    "videoplayback (1)": 0.5317460317460317,
+    "videoplayback (2)": 0.8,
+    "videoplayback (3)": 0.8602150537634409,
+    "videoplayback (4)": 0.6923076923076923,
+    "videoplayback (5)": 0.839622641509434,
+    "videoplayback (6)": 0.8111888111888111
+   }
+  },
+  "events_hgb_full": {
+   "raw": {
+    "nll": 0.8340465467044367,
+    "brier": 0.3807781362703117,
+    "ece": 0.12346534611371557
+   },
+   "calibrated": {
+    "nll": 0.6739843093253037,
+    "brier": 0.34973895128424687,
+    "ece": 0.034194134356331715
+   },
+   "accuracy": 0.7534391534391535,
+   "balanced_accuracy": 0.5995039977533287,
+   "macro_f1": 0.6031694453906675,
+   "per_class_f1": {
+    "Coordinated Attack": 0.8817204301075269,
+    "Coordinated Defense": 0.8326745718050066,
+    "Delayed Support": 0.4079601990049751,
+    "Spacing Breakdown": 0.2903225806451613
+   },
+   "per_video_accuracy": {
+    "usa": 0.6496815286624203,
+    "videoplayback": 0.8307692307692308,
+    "videoplayback (1)": 0.5952380952380952,
+    "videoplayback (2)": 0.8166666666666667,
+    "videoplayback (3)": 0.8602150537634409,
+    "videoplayback (4)": 0.7,
+    "videoplayback (5)": 0.8301886792452831,
+    "videoplayback (6)": 0.8321678321678322
+   }
+  },
+  "gru_base": {
+   "raw": {
+    "nll": 0.7606488678910038,
+    "brier": 0.39532308985552334,
+    "ece": 0.08153754433069904
+   },
+   "calibrated": {
+    "nll": 0.7371170580298806,
+    "brier": 0.38951215275340967,
+    "ece": 0.06067651638298894
+   },
+   "accuracy": 0.708994708994709,
+   "balanced_accuracy": 0.5903822846584101,
+   "macro_f1": 0.5865201152924937,
+   "per_class_f1": {
+    "Coordinated Attack": 0.8901098901098901,
+    "Coordinated Defense": 0.7681159420289855,
+    "Delayed Support": 0.42735042735042733,
+    "Spacing Breakdown": 0.2605042016806723
+   },
+   "per_video_accuracy": {
+    "usa": 0.6496815286624203,
+    "videoplayback": 0.7692307692307693,
+    "videoplayback (1)": 0.5476190476190477,
+    "videoplayback (2)": 0.7333333333333333,
+    "videoplayback (3)": 0.8172043010752689,
+    "videoplayback (4)": 0.6538461538461539,
+    "videoplayback (5)": 0.8490566037735849,
+    "videoplayback (6)": 0.7272727272727273
+   }
+  },
+  "gru_full": {
+   "raw": {
+    "nll": 0.7567963203694363,
+    "brier": 0.38267001277841456,
+    "ece": 0.08520898761240828
+   },
+   "calibrated": {
+    "nll": 0.7040804766980008,
+    "brier": 0.36869639392974496,
+    "ece": 0.041572294451400336
+   },
+   "accuracy": 0.728042328042328,
+   "balanced_accuracy": 0.6329055551929292,
+   "macro_f1": 0.6226227333038479,
+   "per_class_f1": {
+    "Coordinated Attack": 0.8739495798319328,
+    "Coordinated Defense": 0.8070175438596491,
+    "Delayed Support": 0.47619047619047616,
+    "Spacing Breakdown": 0.3333333333333333
+   },
+   "per_video_accuracy": {
+    "usa": 0.643312101910828,
+    "videoplayback": 0.8307692307692308,
+    "videoplayback (1)": 0.5238095238095238,
+    "videoplayback (2)": 0.75,
+    "videoplayback (3)": 0.8709677419354839,
+    "videoplayback (4)": 0.6384615384615384,
+    "videoplayback (5)": 0.8679245283018868,
+    "videoplayback (6)": 0.7832167832167832
+   }
+  },
+  "transformer_full": {
+   "raw": {
+    "nll": 0.9454937902795443,
+    "brier": 0.44430670286550467,
+    "ece": 0.14370649691378634
+   },
+   "calibrated": {
+    "nll": 0.7935391934893659,
+    "brier": 0.4140757555375053,
+    "ece": 0.049439624209216916
+   },
+   "accuracy": 0.6984126984126984,
+   "balanced_accuracy": 0.581210206801741,
+   "macro_f1": 0.5775309878980406,
+   "per_class_f1": {
+    "Coordinated Attack": 0.8729281767955801,
+    "Coordinated Defense": 0.76410998552822,
+    "Delayed Support": 0.35684647302904565,
+    "Spacing Breakdown": 0.3162393162393162
+   },
+   "per_video_accuracy": {
+    "usa": 0.6050955414012739,
+    "videoplayback": 0.8076923076923077,
+    "videoplayback (1)": 0.46825396825396826,
+    "videoplayback (2)": 0.7166666666666667,
+    "videoplayback (3)": 0.8279569892473119,
+    "videoplayback (4)": 0.6846153846153846,
+    "videoplayback (5)": 0.8113207547169812,
+    "videoplayback (6)": 0.7412587412587412
+   }
+  }
+ },
+ "minutes": 14.6,
+ "source": "re-detected clip videos (fyp/dataset), YOLO11m-pose + BoT-SORT + volleyball ball model"
+}

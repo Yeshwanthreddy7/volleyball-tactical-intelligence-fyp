@@ -1,0 +1,119 @@
+time,seconds,frame,team,player,jersey,track_id,action,source
+00:02.5,2.53,76,us,T5,,5,PASS,ball touch + touch order
+00:03.2,3.20,96,us,#1,1,1,FREE BALL,ball touch + touch order
+00:16.6,16.57,497,us,#4,4,220,JUMP AT NET,DSG edge JUMP_AT_NET
+00:16.7,16.70,501,us,T229,,229,JUMP AT NET,DSG edge JUMP_AT_NET
+00:17.9,17.90,537,us,#1,1,163,SET,ball touch + touch order
+00:18.3,18.27,548,us,#1,1,163,FREE BALL,ball touch + touch order
+00:25.8,25.83,775,us,#4,4,304,DIG,ball touch + touch order
+00:26.2,26.23,787,us,#3,3,327,FREE BALL,ball touch + touch order
+00:29.1,29.07,872,us,T417,,417,SPIKE,ball touch + touch order
+00:30.0,29.97,899,us,T403,,403,JUMP AT NET,DSG edge JUMP_AT_NET
+00:45.3,45.27,1358,us,T705,,705,SERVE,ball touch + touch order
+00:45.7,45.73,1372,us,T705,,705,PASS,ball touch + touch order
+00:46.2,46.20,1386,us,#3,3,327,PASS,ball touch + touch order
+00:46.6,46.60,1398,us,#4,4,304,PASS,ball touch + touch order
+00:47.2,47.23,1417,us,#4,4,304,PASS,ball touch + touch order
+00:47.6,47.60,1428,us,#4,4,304,FREE BALL,ball touch + touch order
+00:51.7,51.70,1551,us,#4,4,810,SET,ball touch + touch order
+00:52.1,52.13,1564,us,#4,4,810,FREE BALL,ball touch + touch order
+01:03.3,63.30,1899,us,T950,,950,SET,ball touch + touch order
+01:03.7,63.67,1910,us,T844,,844,JUMP AT NET,DSG edge JUMP_AT_NET
+01:04.2,64.23,1927,us,#4,4,742,SET,ball touch + touch order
+01:04.9,64.87,1946,us,T844,,844,PASS,ball touch + touch order
+01:05.2,65.23,1957,us,T950,,950,PASS,ball touch + touch order
+01:05.6,65.60,1968,us,T950,,950,FREE BALL,ball touch + touch order
+01:16.0,76.00,2280,us,T1139,,1139,SET,ball touch + touch order
+01:17.1,77.07,2312,us,T1147,,1147,SPIKE,ball touch + touch order
+01:27.9,87.87,2636,us,T1377,,1377,SET,ball touch + touch order
+01:29.4,89.37,2681,us,T1377,,1377,SET,ball touch + touch order
+01:29.8,89.80,2694,us,T1375,,1375,SPIKE,ball touch + touch order
+01:32.6,92.57,2777,us,T1372,,1372,PASS,ball touch + touch order
+01:34.5,94.53,2836,us,T1372,,1372,SET,ball touch + touch order
+01:34.9,94.93,2848,us,T1375,,1375,PASS,ball touch + touch order
+01:35.5,95.47,2864,us,#1,1,1526,PASS,ball touch + touch order
+01:36.1,96.10,2883,us,T1372,,1372,PASS,ball touch + touch order
+01:36.5,96.47,2894,us,T1559,,1559,PASS,ball touch + touch order
+01:40.4,100.40,3012,us,T1625,,1625,PASS,ball touch + touch order
+01:41.2,101.17,3035,us,#1,1,1614,FREE BALL,ball touch + touch order
+01:44.0,104.00,3120,us,#4,4,810,SPIKE,ball touch + touch order
+01:46.7,106.73,3202,us,T1655,,1655,SET,ball touch + touch order
+01:47.1,107.13,3214,us,T1375,,1375,JUMP AT NET,DSG edge JUMP_AT_NET
+01:47.8,107.83,3235,us,#4,4,810,FREE BALL,ball touch + touch order
+01:49.0,109.00,3270,us,#1,1,1614,SET,ball touch + touch order
+01:49.4,109.40,3282,us,#1,1,1614,FREE BALL,ball touch + touch order
+01:51.6,111.63,3349,us,#1,1,1614,PASS,ball touch + touch order
+01:52.0,112.03,3361,us,#1,1,1614,PASS,ball touch + touch order
+01:52.5,112.50,3375,us,#1,1,1864,FREE BALL,ball touch + touch order
+01:53.2,113.23,3397,us,T1784,,1784,PASS,ball touch + touch order
+01:57.8,117.83,3535,us,#1,1,1979,DIG,ball touch + touch order
+02:00.7,120.73,3622,us,#1,1,1979,PASS,ball touch + touch order
+02:01.4,121.43,3643,us,#4,4,1950,PASS,ball touch + touch order
+02:01.8,121.80,3654,us,#4,4,1950,PASS,ball touch + touch order
+02:02.3,122.27,3668,us,#4,4,1950,SPIKE,ball touch + touch order
+02:09.1,129.07,3872,us,T2144,,2144,PASS,ball touch + touch order
+02:10.5,130.47,3914,us,T2179,,2179,SET,ball touch + touch order
+02:10.9,130.93,3928,us,#1,1,2125,JUMP AT NET,DSG edge JUMP_AT_NET
+02:11.5,131.50,3945,us,#1,1,1857,SPIKE,ball touch + touch order
+02:23.7,143.70,4311,us,T2348,,2348,JUMP AT NET,DSG edge JUMP_AT_NET
+02:25.4,145.43,4363,us,#1,1,2350,BLOCK,ball touch + touch order
+02:39.7,159.70,4791,us,#1,1,2623,SET,ball touch + touch order
+02:40.3,160.27,4808,us,#1,1,2623,PASS,ball touch + touch order
+02:42.5,162.53,4876,us,T2554,,2554,PASS,ball touch + touch order
+02:44.9,164.90,4947,us,T2554,,2554,FREE BALL,ball touch + touch order
+02:57.2,177.17,5315,us,#1,1,2888,SET,ball touch + touch order
+02:57.6,177.60,5328,us,#4,4,2890,FREE BALL,ball touch + touch order
+03:04.2,184.20,5526,us,#4,4,3105,SPIKE,ball touch + touch order
+03:06.0,185.97,5579,us,#4,4,3105,JUMP AT NET,DSG edge JUMP_AT_NET
+03:06.7,186.73,5602,us,T3163,,3163,BLOCK,ball touch + touch order
+03:09.4,189.43,5683,us,T3101,,3101,PASS,ball touch + touch order
+03:10.5,190.53,5716,us,T2886,,2886,PASS,ball touch + touch order
+03:11.3,191.30,5739,us,T2886,,2886,PASS,ball touch + touch order
+03:11.8,191.83,5755,us,#1,1,3102,PASS,ball touch + touch order
+03:12.2,192.20,5766,us,#1,1,3102,PASS,ball touch + touch order
+03:12.8,192.80,5784,us,#1,1,3102,FREE BALL,ball touch + touch order
+03:19.9,199.90,5997,us,T3306,,3306,SPIKE,ball touch + touch order
+03:20.3,200.30,6009,us,#4,4,3344,JUMP AT NET,DSG edge JUMP_AT_NET
+03:25.0,204.97,6149,us,T3306,,3306,DIG,ball touch + touch order
+03:25.4,205.37,6161,us,#4,4,3468,PASS,ball touch + touch order
+03:25.8,205.77,6173,us,T3478,,3478,FREE BALL,ball touch + touch order
+03:39.2,219.23,6577,us,#1,1,3102,PASS,ball touch + touch order
+03:45.1,225.07,6752,us,T3468,,3468,DIG,ball touch + touch order
+03:53.1,233.07,6992,us,#1,1,3911,PASS,ball touch + touch order
+03:53.6,233.60,7008,us,#3,3,3773,PASS,ball touch + touch order
+03:54.1,234.07,7022,us,#4,4,3734,PASS,ball touch + touch order
+03:56.4,236.40,7092,us,T3951,,3951,SET,ball touch + touch order
+03:56.8,236.80,7104,us,T3953,,3953,SPIKE,ball touch + touch order
+03:58.8,238.80,7164,us,#3,3,3773,DIG,ball touch + touch order
+03:59.3,239.33,7180,us,#3,3,3773,SET,ball touch + touch order
+03:59.8,239.77,7193,us,#3,3,3773,SET,ball touch + touch order
+04:00.3,240.33,7210,us,#3,3,3773,SET,ball touch + touch order
+04:01.1,241.07,7232,us,#3,3,3773,FREE BALL,ball touch + touch order
+04:01.9,241.90,7257,us,T4012,,4012,SET,ball touch + touch order
+04:02.3,242.27,7268,us,T3833,,3833,PASS,ball touch + touch order
+04:06.1,246.10,7383,us,#4,4,4066,PASS,ball touch + touch order
+04:06.6,246.57,7397,us,T4012,,4012,PASS,ball touch + touch order
+04:07.0,247.03,7411,us,#3,3,3990,SPIKE,ball touch + touch order
+04:09.3,249.33,7480,us,#1,1,4064,SPIKE,ball touch + touch order
+04:22.6,262.57,7877,us,T4239,,4239,SPIKE,ball touch + touch order
+04:24.2,264.20,7926,us,T4335,,4335,SET,ball touch + touch order
+04:24.6,264.57,7937,us,T4335,,4335,PASS,ball touch + touch order
+04:25.1,265.07,7952,us,T4335,,4335,SPIKE,ball touch + touch order
+04:25.9,265.87,7976,us,T4239,,4239,PASS,ball touch + touch order
+04:27.2,267.23,8017,us,#4,4,4312,DIG,ball touch + touch order
+04:38.6,278.60,8358,us,#4,4,4556,JUMP AT NET,DSG edge JUMP_AT_NET
+04:38.6,278.63,8359,us,T4456,,4456,SET,ball touch + touch order
+04:39.0,279.03,8371,us,T4490,,4490,SET,ball touch + touch order
+04:39.4,279.43,8383,us,T4490,,4490,SET,ball touch + touch order
+04:41.1,281.10,8433,us,T4538,,4538,SPIKE,ball touch + touch order
+04:46.5,286.50,8595,us,#4,4,4613,JUMP AT NET,DSG edge JUMP_AT_NET
+04:46.5,286.53,8596,us,T4490,,4490,SET,ball touch + touch order
+04:46.5,286.53,8596,us,T4618,,4618,JUMP AT NET,DSG edge JUMP_AT_NET
+04:47.9,287.93,8638,us,T4618,,4618,JUMP AT NET,DSG edge JUMP_AT_NET
+04:49.5,289.47,8684,us,T4490,,4490,SET,ball touch + touch order
+04:51.3,291.30,8739,us,T4618,,4618,PASS,ball touch + touch order
+04:54.6,294.63,8839,us,#1,1,4541,FREE BALL,ball touch + touch order
+04:56.4,296.37,8891,us,#3,3,4481,DIG,ball touch + touch order
+04:56.7,296.73,8902,us,#3,3,4481,PASS,ball touch + touch order
+04:57.3,297.30,8919,us,#1,1,4541,SET,ball touch + touch order
+04:58.1,298.10,8943,us,T4856,,4856,FREE BALL,ball touch + touch order
