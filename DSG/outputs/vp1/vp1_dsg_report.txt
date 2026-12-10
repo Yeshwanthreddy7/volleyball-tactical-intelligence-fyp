@@ -7,184 +7,175 @@ Our team   : near side (blue).  Jersey numbers read: #1, #3, #4
 
 OUR PLAYER ACTION TIMELINE  (time = position in the original video)
 ------------------------------------------------------------------------------
-  TIME     PLAYER  ACTION       SOURCE
+  TIME     JERSEY  ACTION       WHAT HAPPENED
 ------------------------------------------------------------------------------
-  00:02.5  T5      PASS         ball touch + touch order
-  00:03.2  #1      FREE BALL    ball touch + touch order
-  00:16.6  #4      JUMP AT NET  DSG edge JUMP_AT_NET
-  00:16.7  T229    JUMP AT NET  DSG edge JUMP_AT_NET
-  00:17.9  #1      SET          ball touch + touch order
-  00:18.3  #1      FREE BALL    ball touch + touch order
-  00:25.8  #4      DIG          ball touch + touch order
-  00:26.2  #3      FREE BALL    ball touch + touch order
-  00:29.1  T417    SPIKE        ball touch + touch order
-  00:30.0  T403    JUMP AT NET  DSG edge JUMP_AT_NET
-  00:45.3  T705    SERVE        ball touch + touch order
-  00:45.7  T705    PASS         ball touch + touch order
-  00:46.2  #3      PASS         ball touch + touch order
-  00:46.6  #4      PASS         ball touch + touch order
-  00:47.2  #4      PASS         ball touch + touch order
-  00:47.6  #4      FREE BALL    ball touch + touch order
-  00:51.7  #4      SET          ball touch + touch order
-  00:52.1  #4      FREE BALL    ball touch + touch order
-  01:03.3  T950    SET          ball touch + touch order
-  01:03.7  T844    JUMP AT NET  DSG edge JUMP_AT_NET
-  01:04.2  #4      SET          ball touch + touch order
-  01:04.9  T844    PASS         ball touch + touch order
-  01:05.2  T950    PASS         ball touch + touch order
-  01:05.6  T950    FREE BALL    ball touch + touch order
-  01:16.0  T1139   SET          ball touch + touch order
-  01:17.1  T1147   SPIKE        ball touch + touch order
-  01:27.9  T1377   SET          ball touch + touch order
-  01:29.4  T1377   SET          ball touch + touch order
-  01:29.8  T1375   SPIKE        ball touch + touch order
-  01:32.6  T1372   PASS         ball touch + touch order
-  01:34.5  T1372   SET          ball touch + touch order
-  01:34.9  T1375   PASS         ball touch + touch order
-  01:35.5  #1      PASS         ball touch + touch order
-  01:36.1  T1372   PASS         ball touch + touch order
-  01:36.5  T1559   PASS         ball touch + touch order
-  01:40.4  T1625   PASS         ball touch + touch order
-  01:41.2  #1      FREE BALL    ball touch + touch order
-  01:44.0  #4      SPIKE        ball touch + touch order
-  01:46.7  T1655   SET          ball touch + touch order
-  01:47.1  T1375   JUMP AT NET  DSG edge JUMP_AT_NET
-  01:47.8  #4      FREE BALL    ball touch + touch order
-  01:49.0  #1      SET          ball touch + touch order
-  01:49.4  #1      FREE BALL    ball touch + touch order
-  01:51.6  #1      PASS         ball touch + touch order
-  01:52.0  #1      PASS         ball touch + touch order
-  01:52.5  #1      FREE BALL    ball touch + touch order
-  01:53.2  T1784   PASS         ball touch + touch order
-  01:57.8  #1      DIG          ball touch + touch order
-  02:00.7  #1      PASS         ball touch + touch order
-  02:01.4  #4      PASS         ball touch + touch order
-  02:01.8  #4      PASS         ball touch + touch order
-  02:02.3  #4      SPIKE        ball touch + touch order
-  02:09.1  T2144   PASS         ball touch + touch order
-  02:10.5  T2179   SET          ball touch + touch order
-  02:10.9  #1      JUMP AT NET  DSG edge JUMP_AT_NET
-  02:11.5  #1      SPIKE        ball touch + touch order
-  02:23.7  T2348   JUMP AT NET  DSG edge JUMP_AT_NET
-  02:25.4  #1      BLOCK        ball touch + touch order
-  02:39.7  #1      SET          ball touch + touch order
-  02:40.3  #1      PASS         ball touch + touch order
-  02:42.5  T2554   PASS         ball touch + touch order
-  02:44.9  T2554   FREE BALL    ball touch + touch order
-  02:57.2  #1      SET          ball touch + touch order
-  02:57.6  #4      FREE BALL    ball touch + touch order
-  03:04.2  #4      SPIKE        ball touch + touch order
-  03:06.0  #4      JUMP AT NET  DSG edge JUMP_AT_NET
-  03:06.7  T3163   BLOCK        ball touch + touch order
-  03:09.4  T3101   PASS         ball touch + touch order
-  03:10.5  T2886   PASS         ball touch + touch order
-  03:11.3  T2886   PASS         ball touch + touch order
-  03:11.8  #1      PASS         ball touch + touch order
-  03:12.2  #1      PASS         ball touch + touch order
-  03:12.8  #1      FREE BALL    ball touch + touch order
-  03:19.9  T3306   SPIKE        ball touch + touch order
-  03:20.3  #4      JUMP AT NET  DSG edge JUMP_AT_NET
-  03:25.0  T3306   DIG          ball touch + touch order
-  03:25.4  #4      PASS         ball touch + touch order
-  03:25.8  T3478   FREE BALL    ball touch + touch order
-  03:39.2  #1      PASS         ball touch + touch order
-  03:45.1  T3468   DIG          ball touch + touch order
-  03:53.1  #1      PASS         ball touch + touch order
-  03:53.6  #3      PASS         ball touch + touch order
-  03:54.1  #4      PASS         ball touch + touch order
-  03:56.4  T3951   SET          ball touch + touch order
-  03:56.8  T3953   SPIKE        ball touch + touch order
-  03:58.8  #3      DIG          ball touch + touch order
-  03:59.3  #3      SET          ball touch + touch order
-  03:59.8  #3      SET          ball touch + touch order
-  04:00.3  #3      SET          ball touch + touch order
-  04:01.1  #3      FREE BALL    ball touch + touch order
-  04:01.9  T4012   SET          ball touch + touch order
-  04:02.3  T3833   PASS         ball touch + touch order
-  04:06.1  #4      PASS         ball touch + touch order
-  04:06.6  T4012   PASS         ball touch + touch order
-  04:07.0  #3      SPIKE        ball touch + touch order
-  04:09.3  #1      SPIKE        ball touch + touch order
-  04:22.6  T4239   SPIKE        ball touch + touch order
-  04:24.2  T4335   SET          ball touch + touch order
-  04:24.6  T4335   PASS         ball touch + touch order
-  04:25.1  T4335   SPIKE        ball touch + touch order
-  04:25.9  T4239   PASS         ball touch + touch order
-  04:27.2  #4      DIG          ball touch + touch order
-  04:38.6  #4      JUMP AT NET  DSG edge JUMP_AT_NET
-  04:38.6  T4456   SET          ball touch + touch order
-  04:39.0  T4490   SET          ball touch + touch order
-  04:39.4  T4490   SET          ball touch + touch order
-  04:41.1  T4538   SPIKE        ball touch + touch order
-  04:46.5  #4      JUMP AT NET  DSG edge JUMP_AT_NET
-  04:46.5  T4490   SET          ball touch + touch order
-  04:46.5  T4618   JUMP AT NET  DSG edge JUMP_AT_NET
-  04:47.9  T4618   JUMP AT NET  DSG edge JUMP_AT_NET
-  04:49.5  T4490   SET          ball touch + touch order
-  04:51.3  T4618   PASS         ball touch + touch order
-  04:54.6  #1      FREE BALL    ball touch + touch order
-  04:56.4  #3      DIG          ball touch + touch order
-  04:56.7  #3      PASS         ball touch + touch order
-  04:57.3  #1      SET          ball touch + touch order
-  04:58.1  T4856   FREE BALL    ball touch + touch order
+  00:02.5  -       PASS         Player #5 (jersey number not read) passed the ball (PASS) at 00:02.5
+  00:03.2  #1      FREE BALL    Player with jersey #1 played a free ball (FREE BALL) at 00:03.2
+  00:16.6  #4      JUMP AT NET  Player with jersey #4 jumped at the net (JUMP AT NET) at 00:16.6
+  00:16.7  -       JUMP AT NET  Player #159 (jersey number not read) jumped at the net (JUMP AT NET) at 00:16.7
+  00:17.9  #1      SET          Player with jersey #1 set the ball (SET) at 00:17.9
+  00:18.3  #1      FREE BALL    Player with jersey #1 played a free ball (FREE BALL) at 00:18.3
+  00:25.8  #4      DIG          Player with jersey #4 dug the ball (DIG) at 00:25.8
+  00:26.2  #3      FREE BALL    Player with jersey #3 played a free ball (FREE BALL) at 00:26.2
+  00:29.1  -       SPIKE        Player #159 (jersey number not read) spiked (SPIKE) at 00:29.1
+  00:30.0  -       JUMP AT NET  Player #403 (jersey number not read) jumped at the net (JUMP AT NET) at 00:30.0
+  00:45.3  -       SERVE        Track 705 (jersey number not read) served (SERVE) at 00:45.3
+  00:45.7  -       PASS         Track 705 (jersey number not read) passed the ball (PASS) at 00:45.7
+  00:46.2  #3      PASS         Player with jersey #3 passed the ball (PASS) at 00:46.2
+  00:46.6  #4      PASS         Player with jersey #4 passed the ball (PASS) at 00:46.6
+  00:47.2  #4      PASS         Player with jersey #4 passed the ball (PASS) at 00:47.2
+  00:47.6  #4      FREE BALL    Player with jersey #4 played a free ball (FREE BALL) at 00:47.6
+  00:51.7  #4      SET          Player with jersey #4 set the ball (SET) at 00:51.7
+  00:52.1  #4      FREE BALL    Player with jersey #4 played a free ball (FREE BALL) at 00:52.1
+  01:03.3  -       SET          Player #823 (jersey number not read) set the ball (SET) at 01:03.3
+  01:03.7  -       JUMP AT NET  Player #844 (jersey number not read) jumped at the net (JUMP AT NET) at 01:03.7
+  01:04.2  #4      SET          Player with jersey #4 set the ball (SET) at 01:04.2
+  01:04.9  -       PASS         Player #844 (jersey number not read) passed the ball (PASS) at 01:04.9
+  01:05.2  -       PASS         Player #823 (jersey number not read) passed the ball (PASS) at 01:05.2
+  01:05.6  -       FREE BALL    Player #823 (jersey number not read) played a free ball (FREE BALL) at 01:05.6
+  01:16.0  -       SET          Player #823 (jersey number not read) set the ball (SET) at 01:16.0
+  01:17.1  -       SPIKE        Player #1147 (jersey number not read) spiked (SPIKE) at 01:17.1
+  01:27.9  -       SET          Player #1377 (jersey number not read) set the ball (SET) at 01:27.9
+  01:29.4  -       SET          Player #1377 (jersey number not read) set the ball (SET) at 01:29.4
+  01:29.8  -       SPIKE        Player #1375 (jersey number not read) spiked (SPIKE) at 01:29.8
+  01:32.6  -       PASS         Player #1372 (jersey number not read) passed the ball (PASS) at 01:32.6
+  01:34.5  -       SET          Player #1372 (jersey number not read) set the ball (SET) at 01:34.5
+  01:34.9  -       PASS         Player #1375 (jersey number not read) passed the ball (PASS) at 01:34.9
+  01:35.5  #1      PASS         Player with jersey #1 passed the ball (PASS) at 01:35.5
+  01:36.1  -       PASS         Player #1372 (jersey number not read) passed the ball (PASS) at 01:36.1
+  01:36.5  -       PASS         Player #1559 (jersey number not read) passed the ball (PASS) at 01:36.5
+  01:40.4  -       PASS         Player #1372 (jersey number not read) passed the ball (PASS) at 01:40.4
+  01:41.2  #1      FREE BALL    Player with jersey #1 played a free ball (FREE BALL) at 01:41.2
+  01:44.0  #4      SPIKE        Player with jersey #4 spiked (SPIKE) at 01:44.0
+  01:46.7  -       SET          Player #1655 (jersey number not read) set the ball (SET) at 01:46.7
+  01:47.1  -       JUMP AT NET  Player #1375 (jersey number not read) jumped at the net (JUMP AT NET) at 01:47.1
+  01:47.8  #4      FREE BALL    Player with jersey #4 played a free ball (FREE BALL) at 01:47.8
+  01:49.0  #1      SET          Player with jersey #1 set the ball (SET) at 01:49.0
+  01:49.4  #1      FREE BALL    Player with jersey #1 played a free ball (FREE BALL) at 01:49.4
+  01:51.6  #1      PASS         Player with jersey #1 passed the ball (PASS) at 01:51.6
+  01:52.0  #1      PASS         Player with jersey #1 passed the ball (PASS) at 01:52.0
+  01:52.5  #1      FREE BALL    Player with jersey #1 played a free ball (FREE BALL) at 01:52.5
+  01:53.2  -       PASS         Player #1372 (jersey number not read) passed the ball (PASS) at 01:53.2
+  01:57.8  #1      DIG          Player with jersey #1 dug the ball (DIG) at 01:57.8
+  02:00.7  #1      PASS         Player with jersey #1 passed the ball (PASS) at 02:00.7
+  02:01.4  #4      PASS         Player with jersey #4 passed the ball (PASS) at 02:01.4
+  02:01.8  #4      PASS         Player with jersey #4 passed the ball (PASS) at 02:01.8
+  02:02.3  #4      SPIKE        Player with jersey #4 spiked (SPIKE) at 02:02.3
+  02:09.1  -       PASS         Player #2144 (jersey number not read) passed the ball (PASS) at 02:09.1
+  02:10.5  -       SET          Player #2179 (jersey number not read) set the ball (SET) at 02:10.5
+  02:10.9  #1      JUMP AT NET  Player with jersey #1 jumped at the net (JUMP AT NET) at 02:10.9
+  02:11.5  #1      SPIKE        Player with jersey #1 spiked (SPIKE) at 02:11.5
+  02:23.7  -       JUMP AT NET  Player #1614 (jersey number not read) jumped at the net (JUMP AT NET) at 02:23.7
+  02:25.4  #1      BLOCK        Player with jersey #1 blocked (BLOCK) at 02:25.4
+  02:39.7  #1      SET          Player with jersey #1 set the ball (SET) at 02:39.7
+  02:40.3  #1      PASS         Player with jersey #1 passed the ball (PASS) at 02:40.3
+  02:42.5  #3      PASS         Player with jersey #3 passed the ball (PASS) at 02:42.5
+  02:44.9  #3      FREE BALL    Player with jersey #3 played a free ball (FREE BALL) at 02:44.9
+  02:57.2  #1      SET          Player with jersey #1 set the ball (SET) at 02:57.2
+  02:57.6  #4      FREE BALL    Player with jersey #4 played a free ball (FREE BALL) at 02:57.6
+  03:04.2  #4      SPIKE        Player with jersey #4 spiked (SPIKE) at 03:04.2
+  03:06.0  #4      JUMP AT NET  Player with jersey #4 jumped at the net (JUMP AT NET) at 03:06.0
+  03:06.7  -       BLOCK        Player #3163 (jersey number not read) blocked (BLOCK) at 03:06.7
+  03:09.4  -       PASS         Player #2558 (jersey number not read) passed the ball (PASS) at 03:09.4
+  03:10.5  -       PASS         Player #2125 (jersey number not read) passed the ball (PASS) at 03:10.5
+  03:11.3  -       PASS         Player #2125 (jersey number not read) passed the ball (PASS) at 03:11.3
+  03:11.8  #1      PASS         Player with jersey #1 passed the ball (PASS) at 03:11.8
+  03:12.2  #1      PASS         Player with jersey #1 passed the ball (PASS) at 03:12.2
+  03:12.8  #1      FREE BALL    Player with jersey #1 played a free ball (FREE BALL) at 03:12.8
+  03:19.9  -       SPIKE        Player #3163 (jersey number not read) spiked (SPIKE) at 03:19.9
+  03:20.3  #3      JUMP AT NET  Player with jersey #3 jumped at the net (JUMP AT NET) at 03:20.3
+  03:25.0  -       DIG          Player #3163 (jersey number not read) dug the ball (DIG) at 03:25.0
+  03:25.4  #4      PASS         Player with jersey #4 passed the ball (PASS) at 03:25.4
+  03:25.8  #3      FREE BALL    Player with jersey #3 played a free ball (FREE BALL) at 03:25.8
+  03:39.2  #1      PASS         Player with jersey #1 passed the ball (PASS) at 03:39.2
+  03:45.1  -       DIG          Player #3338 (jersey number not read) dug the ball (DIG) at 03:45.1
+  03:53.1  #1      PASS         Player with jersey #1 passed the ball (PASS) at 03:53.1
+  03:53.6  #3      PASS         Player with jersey #3 passed the ball (PASS) at 03:53.6
+  03:54.1  #4      PASS         Player with jersey #4 passed the ball (PASS) at 03:54.1
+  03:56.4  -       SET          Player #3951 (jersey number not read) set the ball (SET) at 03:56.4
+  03:56.8  -       SPIKE        Player #3953 (jersey number not read) spiked (SPIKE) at 03:56.8
+  03:58.8  #3      DIG          Player with jersey #3 dug the ball (DIG) at 03:58.8
+  03:59.3  #3      SET          Player with jersey #3 set the ball (SET) at 03:59.3
+  03:59.8  #3      SET          Player with jersey #3 set the ball (SET) at 03:59.8
+  04:00.3  #3      SET          Player with jersey #3 set the ball (SET) at 04:00.3
+  04:01.1  #3      FREE BALL    Player with jersey #3 played a free ball (FREE BALL) at 04:01.1
+  04:01.9  -       SET          Player #3953 (jersey number not read) set the ball (SET) at 04:01.9
+  04:02.3  -       PASS         Player #3833 (jersey number not read) passed the ball (PASS) at 04:02.3
+  04:06.1  #4      PASS         Player with jersey #4 passed the ball (PASS) at 04:06.1
+  04:06.6  -       PASS         Player #3953 (jersey number not read) passed the ball (PASS) at 04:06.6
+  04:07.0  #3      SPIKE        Player with jersey #3 spiked (SPIKE) at 04:07.0
+  04:09.3  #1      SPIKE        Player with jersey #1 spiked (SPIKE) at 04:09.3
+  04:22.6  -       SPIKE        Player #4239 (jersey number not read) spiked (SPIKE) at 04:22.6
+  04:24.2  -       SET          Player #4246 (jersey number not read) set the ball (SET) at 04:24.2
+  04:24.6  -       PASS         Player #4246 (jersey number not read) passed the ball (PASS) at 04:24.6
+  04:25.1  -       SPIKE        Player #4246 (jersey number not read) spiked (SPIKE) at 04:25.1
+  04:25.9  -       PASS         Player #4239 (jersey number not read) passed the ball (PASS) at 04:25.9
+  04:27.2  #4      DIG          Player with jersey #4 dug the ball (DIG) at 04:27.2
+  04:38.6  #4      JUMP AT NET  Player with jersey #4 jumped at the net (JUMP AT NET) at 04:38.6
+  04:38.6  -       SET          Player #4245 (jersey number not read) set the ball (SET) at 04:38.6
+  04:39.0  -       SET          Player #4490 (jersey number not read) set the ball (SET) at 04:39.0
+  04:39.4  -       SET          Player #4490 (jersey number not read) set the ball (SET) at 04:39.4
+  04:41.1  -       SPIKE        Player #4538 (jersey number not read) spiked (SPIKE) at 04:41.1
+  04:42.1  -       JUMP AT NET  Player #4245 (jersey number not read) jumped at the net (JUMP AT NET) at 04:42.1
+  04:46.5  #4      JUMP AT NET  Player with jersey #4 jumped at the net (JUMP AT NET) at 04:46.5
+  04:46.5  -       SET          Player #4490 (jersey number not read) set the ball (SET) at 04:46.5
+  04:46.5  -       JUMP AT NET  Player #4245 (jersey number not read) jumped at the net (JUMP AT NET) at 04:46.5
+  04:47.9  -       JUMP AT NET  Player #4245 (jersey number not read) jumped at the net (JUMP AT NET) at 04:47.9
+  04:49.5  -       SET          Player #4490 (jersey number not read) set the ball (SET) at 04:49.5
+  04:51.3  -       PASS         Player #4245 (jersey number not read) passed the ball (PASS) at 04:51.3
+  04:54.6  #1      FREE BALL    Player with jersey #1 played a free ball (FREE BALL) at 04:54.6
+  04:56.4  #3      DIG          Player with jersey #3 dug the ball (DIG) at 04:56.4
+  04:56.7  #3      PASS         Player with jersey #3 passed the ball (PASS) at 04:56.7
+  04:57.3  #1      SET          Player with jersey #1 set the ball (SET) at 04:57.3
+  04:58.1  -       FREE BALL    Player #4856 (jersey number not read) played a free ball (FREE BALL) at 04:58.1
 
 ACTIONS PER PLAYER
 ------------------------------------------------------------------------------
-  #1     PASS x9, FREE BALL x7, SET x5, SPIKE x2, DIG x1, JUMP AT NET x1, BLOCK x1
-  #3     PASS x3, SET x3, FREE BALL x2, DIG x2, SPIKE x1
-  #4     PASS x7, JUMP AT NET x5, FREE BALL x4, SPIKE x3, DIG x2, SET x2
-  T1139  SET x1
-  T1147  SPIKE x1
-  T1372  PASS x2, SET x1
-  T1375  SPIKE x1, PASS x1, JUMP AT NET x1
-  T1377  SET x2
-  T1559  PASS x1
-  T1625  PASS x1
-  T1655  SET x1
-  T1784  PASS x1
-  T2144  PASS x1
-  T2179  SET x1
-  T229   JUMP AT NET x1
-  T2348  JUMP AT NET x1
-  T2554  PASS x1, FREE BALL x1
-  T2886  PASS x2
-  T3101  PASS x1
-  T3163  BLOCK x1
-  T3306  SPIKE x1, DIG x1
-  T3468  DIG x1
-  T3478  FREE BALL x1
-  T3833  PASS x1
-  T3951  SET x1
-  T3953  SPIKE x1
-  T4012  SET x1, PASS x1
-  T403   JUMP AT NET x1
-  T417   SPIKE x1
-  T4239  SPIKE x1, PASS x1
-  T4335  SET x1, PASS x1, SPIKE x1
-  T4456  SET x1
-  T4490  SET x4
-  T4538  SPIKE x1
-  T4618  JUMP AT NET x2, PASS x1
-  T4856  FREE BALL x1
-  T5     PASS x1
-  T705   SERVE x1, PASS x1
-  T844   JUMP AT NET x1, PASS x1
-  T950   SET x1, PASS x1, FREE BALL x1
+  Jersey #1                      PASS x9, FREE BALL x7, SET x5, SPIKE x2, DIG x1, JUMP AT NET x1, BLOCK x1
+  Jersey #3                      FREE BALL x4, PASS x4, SET x3, DIG x2, JUMP AT NET x1, SPIKE x1
+  Jersey #4                      PASS x7, JUMP AT NET x4, FREE BALL x4, SPIKE x3, DIG x2, SET x2
+  Player #1147 (jersey not read) SPIKE x1
+  Player #1372 (jersey not read) PASS x4, SET x1
+  Player #1375 (jersey not read) SPIKE x1, PASS x1, JUMP AT NET x1
+  Player #1377 (jersey not read) SET x2
+  Player #1559 (jersey not read) PASS x1
+  Player #159 (jersey not read)  JUMP AT NET x1, SPIKE x1
+  Player #1614 (jersey not read) JUMP AT NET x1
+  Player #1655 (jersey not read) SET x1
+  Player #2125 (jersey not read) PASS x2
+  Player #2144 (jersey not read) PASS x1
+  Player #2179 (jersey not read) SET x1
+  Player #2558 (jersey not read) PASS x1
+  Player #3163 (jersey not read) BLOCK x1, SPIKE x1, DIG x1
+  Player #3338 (jersey not read) DIG x1
+  Player #3833 (jersey not read) PASS x1
+  Player #3951 (jersey not read) SET x1
+  Player #3953 (jersey not read) SPIKE x1, SET x1, PASS x1
+  Player #403 (jersey not read)  JUMP AT NET x1
+  Player #4239 (jersey not read) SPIKE x1, PASS x1
+  Player #4245 (jersey not read) JUMP AT NET x3, SET x1, PASS x1
+  Player #4246 (jersey not read) SET x1, PASS x1, SPIKE x1
+  Player #4490 (jersey not read) SET x4
+  Player #4538 (jersey not read) SPIKE x1
+  Player #4856 (jersey not read) FREE BALL x1
+  Player #5 (jersey not read)    PASS x1
+  Player #823 (jersey not read)  SET x2, PASS x1, FREE BALL x1
+  Player #844 (jersey not read)  JUMP AT NET x1, PASS x1
+  Track 705 (jersey not read)    SERVE x1, PASS x1
 
 TEAM TACTIC (DSG temporal model, calibrated probability)
 ------------------------------------------------------------------------------
   00:02.7 - 00:05.0  Coordinated Defense     58%
   00:05.0 - 00:06.3  Spacing Breakdown       46%
   00:06.3 - 00:08.9  Coordinated Defense     55%
-  00:13.2 - 00:15.0  Delayed Support         49%
-  00:15.0 - 00:16.2  Coordinated Defense     52%
+  00:13.2 - 00:16.2  Delayed Support         50%
   00:16.2 - 00:17.5  Spacing Breakdown       53%
   00:17.5 - 00:18.9  Delayed Support         54%
   00:18.9 - 00:20.3  Spacing Breakdown       55%
   00:21.8 - 00:22.7  Spacing Breakdown       48%
   00:22.7 - 00:28.8  Coordinated Defense     64%
-  00:28.8 - 00:31.0  Coordinated Attack      76%
-  00:31.0 - 00:32.2  Spacing Breakdown       60%
+  00:28.8 - 00:30.9  Coordinated Attack      76%
+  00:30.9 - 00:32.2  Spacing Breakdown       64%
   00:38.9 - 00:42.1  Coordinated Defense     59%
   00:48.1 - 00:53.7  Coordinated Defense     64%
   00:57.8 - 00:58.9  Coordinated Defense     90%
@@ -193,7 +184,7 @@ TEAM TACTIC (DSG temporal model, calibrated probability)
   01:04.6 - 01:07.1  Spacing Breakdown       62%
   01:14.3 - 01:15.5  Coordinated Defense     76%
   01:15.5 - 01:17.6  Coordinated Attack      74%
-  01:17.6 - 01:19.0  Spacing Breakdown       69%
+  01:17.6 - 01:19.0  Spacing Breakdown       70%
   01:22.9 - 01:24.0  Coordinated Defense     68%
   01:27.8 - 01:28.9  Coordinated Defense     76%
   01:28.9 - 01:30.2  Coordinated Attack      64%
@@ -209,20 +200,20 @@ TEAM TACTIC (DSG temporal model, calibrated probability)
   01:57.8 - 02:03.8  Coordinated Defense     67%
   02:08.9 - 02:10.0  Coordinated Defense     74%
   02:10.0 - 02:12.0  Coordinated Attack      75%
-  02:12.0 - 02:13.0  Coordinated Defense     52%
+  02:12.0 - 02:13.0  Coordinated Defense     49%
   02:21.7 - 02:25.1  Coordinated Defense     55%
   02:25.1 - 02:30.3  Spacing Breakdown       64%
   02:32.5 - 02:35.0  Spacing Breakdown       47%
   02:35.0 - 02:38.3  Coordinated Defense     74%
-  02:38.3 - 02:41.1  Coordinated Attack      51%
-  02:41.1 - 02:44.1  Delayed Support         60%
+  02:38.3 - 02:40.3  Coordinated Attack      54%
+  02:40.3 - 02:44.1  Delayed Support         61%
   02:44.1 - 02:46.4  Coordinated Attack      45%
   02:49.6 - 02:51.2  Delayed Support         37%
   02:51.2 - 02:52.1  Coordinated Defense     60%
   02:56.2 - 02:58.0  Coordinated Attack      40%
   02:58.0 - 02:59.5  Coordinated Defense     63%
-  03:02.6 - 03:05.8  Coordinated Defense     69%
-  03:05.8 - 03:07.6  Delayed Support         49%
+  03:02.6 - 03:05.0  Coordinated Defense     68%
+  03:05.0 - 03:07.6  Delayed Support         54%
   03:07.6 - 03:08.8  Coordinated Defense     49%
   03:08.8 - 03:12.4  Spacing Breakdown       48%
   03:12.4 - 03:17.1  Coordinated Defense     58%
@@ -248,34 +239,38 @@ TEAM TACTIC (DSG temporal model, calibrated probability)
   04:08.7 - 04:10.3  Coordinated Attack      68%
   04:10.3 - 04:14.8  Spacing Breakdown       55%
   04:20.0 - 04:22.0  Coordinated Defense     70%
-  04:22.0 - 04:23.9  Coordinated Attack      66%
-  04:23.9 - 04:26.5  Spacing Breakdown       49%
+  04:22.0 - 04:23.9  Coordinated Attack      65%
+  04:23.9 - 04:26.5  Spacing Breakdown       48%
   04:26.5 - 04:28.8  Coordinated Defense     58%
-  04:34.3 - 04:39.3  Coordinated Defense     53%
+  04:34.3 - 04:35.2  Coordinated Defense     44%
+  04:35.2 - 04:36.5  Delayed Support         48%
+  04:36.5 - 04:39.3  Coordinated Defense     52%
   04:39.3 - 04:40.4  Spacing Breakdown       46%
-  04:40.4 - 04:42.4  Coordinated Attack      64%
-  04:42.4 - 04:49.4  Coordinated Defense     57%
-  04:49.4 - 04:50.3  Coordinated Attack      36%
+  04:40.4 - 04:42.2  Coordinated Attack      61%
+  04:42.2 - 04:43.5  Spacing Breakdown       39%
+  04:43.5 - 04:49.5  Coordinated Defense     53%
+  04:49.5 - 04:50.3  Coordinated Attack      34%
   04:50.3 - 04:52.2  Coordinated Defense     62%
-  04:52.2 - 04:54.6  Spacing Breakdown       67%
+  04:52.2 - 04:54.6  Spacing Breakdown       68%
   04:54.6 - 04:57.4  Coordinated Defense     50%
   04:57.4 - 04:59.6  Spacing Breakdown       41%
 
 GRAPH EDGES (frames in which each edge type appeared, summed over edges)
 ------------------------------------------------------------------------------
-  SUPPORT         47766   two team-mates within 3 m of each other (and not crowding)
-  CROWD            8077   two team-mates closer than 1 m
-  MARK             6852   an attacker and a blocker facing each other across the net: both within 3 m of the net and less than 1.5 m apart sideways
-  AT_NET          14858   a player within 1.5 m of the net
-  JUMP_AT_NET       187   a player at the net whose feet leave the floor (attack or block jump)
-  POSSESSION       2866   the ball is within reach of this player (the ball-nearest player)
-  BALL_FLOW        2099   the ball went from this player's touch to the next player's touch
+  SUPPORT         48087   two team-mates within 3 m of each other (and not crowding)
+  CROWD            8082   two team-mates closer than 1 m
+  MARK             7087   an attacker and a blocker facing each other across the net: both within 3 m of the net and less than 1.5 m apart sideways
+  AT_NET          15134   a player within 1.5 m of the net
+  JUMP_AT_NET       206   a player at the net whose feet leave the floor (attack or block jump)
+  POSSESSION       2891   the ball is within reach of this player (the ball-nearest player)
+  BALL_FLOW        2188   the ball went from this player's touch to the next player's touch
 
 ------------------------------------------------------------------------------
 Notes
-  * Only our team (near side) is listed. PLAYER is the shirt number read from the
-    player's back (EasyOCR on the torso) at the moment of the action.
-    T<n> = a player whose number was not readable; the tracker number is shown instead.
+  * Only our team (near side) is listed. JERSEY is the shirt number read from the
+    player's back (EasyOCR on the torso) at the moment of the action; Player #N is the
+    player's own ID in this analysis (the same as on the website's Players tab).
+    '-' in JERSEY = the number was not readable at that moment.
   * Ball-touch actions come from sharp changes in the ball path next to a player plus
     the volleyball touch order; JUMP AT NET comes from the DSG (feet off the floor at the net).
   * Tactic model: gru over per-frame DSG embeddings, leave-one-video-out accuracy

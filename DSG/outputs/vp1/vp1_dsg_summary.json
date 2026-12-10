@@ -22,13 +22,13 @@
   "BALL_FLOW": "the ball went from this player's touch to the next player's touch"
  },
  "edge_frames": {
-  "SUPPORT": 47766,
-  "MARK": 6852,
-  "AT_NET": 14858,
-  "POSSESSION": 2866,
-  "BALL_FLOW": 2099,
-  "CROWD": 8077,
-  "JUMP_AT_NET": 187
+  "SUPPORT": 48087,
+  "MARK": 7087,
+  "AT_NET": 15134,
+  "POSSESSION": 2891,
+  "BALL_FLOW": 2188,
+  "CROWD": 8082,
+  "JUMP_AT_NET": 206
  },
  "tactic_model": {
   "arm": "gru",
@@ -113,27 +113,21 @@
   },
   {
    "start_s": 13.2,
-   "end_s": 15.03,
+   "end_s": 16.23,
    "tactic": "Delayed Support",
-   "calibrated_probability": 0.494
+   "calibrated_probability": 0.499
   },
   {
-   "start_s": 15.03,
-   "end_s": 16.17,
-   "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.516
-  },
-  {
-   "start_s": 16.17,
+   "start_s": 16.23,
    "end_s": 17.53,
    "tactic": "Spacing Breakdown",
-   "calibrated_probability": 0.531
+   "calibrated_probability": 0.53
   },
   {
    "start_s": 17.53,
    "end_s": 18.93,
    "tactic": "Delayed Support",
-   "calibrated_probability": 0.536
+   "calibrated_probability": 0.537
   },
   {
    "start_s": 18.93,
@@ -155,15 +149,15 @@
   },
   {
    "start_s": 28.77,
-   "end_s": 30.97,
+   "end_s": 30.87,
    "tactic": "Coordinated Attack",
-   "calibrated_probability": 0.762
+   "calibrated_probability": 0.764
   },
   {
-   "start_s": 30.97,
+   "start_s": 30.87,
    "end_s": 32.17,
    "tactic": "Spacing Breakdown",
-   "calibrated_probability": 0.601
+   "calibrated_probability": 0.642
   },
   {
    "start_s": 38.9,
@@ -199,7 +193,7 @@
    "start_s": 64.63,
    "end_s": 67.13,
    "tactic": "Spacing Breakdown",
-   "calibrated_probability": 0.625
+   "calibrated_probability": 0.624
   },
   {
    "start_s": 74.27,
@@ -209,15 +203,15 @@
   },
   {
    "start_s": 75.47,
-   "end_s": 77.63,
+   "end_s": 77.57,
    "tactic": "Coordinated Attack",
-   "calibrated_probability": 0.743
+   "calibrated_probability": 0.742
   },
   {
-   "start_s": 77.63,
+   "start_s": 77.57,
    "end_s": 79.0,
    "tactic": "Spacing Breakdown",
-   "calibrated_probability": 0.687
+   "calibrated_probability": 0.702
   },
   {
    "start_s": 82.9,
@@ -259,19 +253,19 @@
    "start_s": 96.0,
    "end_s": 106.0,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.702
+   "calibrated_probability": 0.696
   },
   {
    "start_s": 106.0,
    "end_s": 108.6,
    "tactic": "Coordinated Attack",
-   "calibrated_probability": 0.665
+   "calibrated_probability": 0.664
   },
   {
    "start_s": 108.6,
    "end_s": 111.23,
    "tactic": "Spacing Breakdown",
-   "calibrated_probability": 0.584
+   "calibrated_probability": 0.583
   },
   {
    "start_s": 111.23,
@@ -307,13 +301,13 @@
    "start_s": 130.03,
    "end_s": 132.03,
    "tactic": "Coordinated Attack",
-   "calibrated_probability": 0.749
+   "calibrated_probability": 0.748
   },
   {
    "start_s": 132.03,
    "end_s": 133.03,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.52
+   "calibrated_probability": 0.486
   },
   {
    "start_s": 141.7,
@@ -341,15 +335,15 @@
   },
   {
    "start_s": 158.33,
-   "end_s": 161.07,
+   "end_s": 160.33,
    "tactic": "Coordinated Attack",
-   "calibrated_probability": 0.508
+   "calibrated_probability": 0.542
   },
   {
-   "start_s": 161.07,
+   "start_s": 160.33,
    "end_s": 164.13,
    "tactic": "Delayed Support",
-   "calibrated_probability": 0.596
+   "calibrated_probability": 0.611
   },
   {
    "start_s": 164.13,
@@ -383,15 +377,15 @@
   },
   {
    "start_s": 182.6,
-   "end_s": 185.8,
+   "end_s": 185.03,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.692
+   "calibrated_probability": 0.682
   },
   {
-   "start_s": 185.8,
+   "start_s": 185.03,
    "end_s": 187.63,
    "tactic": "Delayed Support",
-   "calibrated_probability": 0.487
+   "calibrated_probability": 0.542
   },
   {
    "start_s": 187.63,
@@ -547,61 +541,79 @@
    "start_s": 262.03,
    "end_s": 263.87,
    "tactic": "Coordinated Attack",
-   "calibrated_probability": 0.655
+   "calibrated_probability": 0.648
   },
   {
    "start_s": 263.87,
-   "end_s": 266.5,
+   "end_s": 266.53,
    "tactic": "Spacing Breakdown",
-   "calibrated_probability": 0.486
+   "calibrated_probability": 0.485
   },
   {
-   "start_s": 266.5,
+   "start_s": 266.53,
    "end_s": 268.77,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.578
+   "calibrated_probability": 0.581
   },
   {
    "start_s": 274.33,
+   "end_s": 275.2,
+   "tactic": "Coordinated Defense",
+   "calibrated_probability": 0.436
+  },
+  {
+   "start_s": 275.2,
+   "end_s": 276.5,
+   "tactic": "Delayed Support",
+   "calibrated_probability": 0.485
+  },
+  {
+   "start_s": 276.5,
    "end_s": 279.33,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.53
+   "calibrated_probability": 0.524
   },
   {
    "start_s": 279.33,
    "end_s": 280.43,
    "tactic": "Spacing Breakdown",
-   "calibrated_probability": 0.458
+   "calibrated_probability": 0.459
   },
   {
    "start_s": 280.43,
-   "end_s": 282.4,
+   "end_s": 282.23,
    "tactic": "Coordinated Attack",
-   "calibrated_probability": 0.639
+   "calibrated_probability": 0.613
   },
   {
-   "start_s": 282.4,
-   "end_s": 289.43,
+   "start_s": 282.23,
+   "end_s": 283.47,
+   "tactic": "Spacing Breakdown",
+   "calibrated_probability": 0.392
+  },
+  {
+   "start_s": 283.47,
+   "end_s": 289.5,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.575
+   "calibrated_probability": 0.534
   },
   {
-   "start_s": 289.43,
+   "start_s": 289.5,
    "end_s": 290.33,
    "tactic": "Coordinated Attack",
-   "calibrated_probability": 0.362
+   "calibrated_probability": 0.339
   },
   {
    "start_s": 290.33,
-   "end_s": 292.23,
+   "end_s": 292.2,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.616
+   "calibrated_probability": 0.622
   },
   {
-   "start_s": 292.23,
+   "start_s": 292.2,
    "end_s": 294.63,
    "tactic": "Spacing Breakdown",
-   "calibrated_probability": 0.666
+   "calibrated_probability": 0.68
   },
   {
    "start_s": 294.63,
@@ -618,7 +630,7 @@
  ],
  "players": [
   {
-   "player": "#1",
+   "player": "Jersey #1",
    "team": "us",
    "actions": {
     "FREE BALL": 7,
@@ -737,11 +749,12 @@
    ]
   },
   {
-   "player": "#3",
+   "player": "Jersey #3",
    "team": "us",
    "actions": {
-    "FREE BALL": 2,
-    "PASS": 3,
+    "FREE BALL": 4,
+    "PASS": 4,
+    "JUMP AT NET": 1,
     "DIG": 2,
     "SET": 3,
     "SPIKE": 1
@@ -754,6 +767,22 @@
     [
      46.2,
      "PASS"
+    ],
+    [
+     162.53,
+     "PASS"
+    ],
+    [
+     164.9,
+     "FREE BALL"
+    ],
+    [
+     200.3,
+     "JUMP AT NET"
+    ],
+    [
+     205.77,
+     "FREE BALL"
     ],
     [
      233.6,
@@ -794,10 +823,10 @@
    ]
   },
   {
-   "player": "#4",
+   "player": "Jersey #4",
    "team": "us",
    "actions": {
-    "JUMP AT NET": 5,
+    "JUMP AT NET": 4,
     "DIG": 2,
     "PASS": 7,
     "FREE BALL": 4,
@@ -870,10 +899,6 @@
      "JUMP AT NET"
     ],
     [
-     200.3,
-     "JUMP AT NET"
-    ],
-    [
      205.37,
      "PASS"
     ],
@@ -900,20 +925,7 @@
    ]
   },
   {
-   "player": "T1139",
-   "team": "us",
-   "actions": {
-    "SET": 1
-   },
-   "timeline": [
-    [
-     76.0,
-     "SET"
-    ]
-   ]
-  },
-  {
-   "player": "T1147",
+   "player": "Player #1147 (jersey not read)",
    "team": "us",
    "actions": {
     "SPIKE": 1
@@ -926,10 +938,10 @@
    ]
   },
   {
-   "player": "T1372",
+   "player": "Player #1372 (jersey not read)",
    "team": "us",
    "actions": {
-    "PASS": 2,
+    "PASS": 4,
     "SET": 1
    },
    "timeline": [
@@ -944,11 +956,19 @@
     [
      96.1,
      "PASS"
+    ],
+    [
+     100.4,
+     "PASS"
+    ],
+    [
+     113.23,
+     "PASS"
     ]
    ]
   },
   {
-   "player": "T1375",
+   "player": "Player #1375 (jersey not read)",
    "team": "us",
    "actions": {
     "SPIKE": 1,
@@ -971,7 +991,7 @@
    ]
   },
   {
-   "player": "T1377",
+   "player": "Player #1377 (jersey not read)",
    "team": "us",
    "actions": {
     "SET": 2
@@ -988,7 +1008,7 @@
    ]
   },
   {
-   "player": "T1559",
+   "player": "Player #1559 (jersey not read)",
    "team": "us",
    "actions": {
     "PASS": 1
@@ -1001,85 +1021,25 @@
    ]
   },
   {
-   "player": "T1625",
+   "player": "Player #159 (jersey not read)",
    "team": "us",
    "actions": {
-    "PASS": 1
-   },
-   "timeline": [
-    [
-     100.4,
-     "PASS"
-    ]
-   ]
-  },
-  {
-   "player": "T1655",
-   "team": "us",
-   "actions": {
-    "SET": 1
-   },
-   "timeline": [
-    [
-     106.73,
-     "SET"
-    ]
-   ]
-  },
-  {
-   "player": "T1784",
-   "team": "us",
-   "actions": {
-    "PASS": 1
-   },
-   "timeline": [
-    [
-     113.23,
-     "PASS"
-    ]
-   ]
-  },
-  {
-   "player": "T2144",
-   "team": "us",
-   "actions": {
-    "PASS": 1
-   },
-   "timeline": [
-    [
-     129.07,
-     "PASS"
-    ]
-   ]
-  },
-  {
-   "player": "T2179",
-   "team": "us",
-   "actions": {
-    "SET": 1
-   },
-   "timeline": [
-    [
-     130.47,
-     "SET"
-    ]
-   ]
-  },
-  {
-   "player": "T229",
-   "team": "us",
-   "actions": {
-    "JUMP AT NET": 1
+    "JUMP AT NET": 1,
+    "SPIKE": 1
    },
    "timeline": [
     [
      16.7,
      "JUMP AT NET"
+    ],
+    [
+     29.07,
+     "SPIKE"
     ]
    ]
   },
   {
-   "player": "T2348",
+   "player": "Player #1614 (jersey not read)",
    "team": "us",
    "actions": {
     "JUMP AT NET": 1
@@ -1092,25 +1052,20 @@
    ]
   },
   {
-   "player": "T2554",
+   "player": "Player #1655 (jersey not read)",
    "team": "us",
    "actions": {
-    "PASS": 1,
-    "FREE BALL": 1
+    "SET": 1
    },
    "timeline": [
     [
-     162.53,
-     "PASS"
-    ],
-    [
-     164.9,
-     "FREE BALL"
+     106.73,
+     "SET"
     ]
    ]
   },
   {
-   "player": "T2886",
+   "player": "Player #2125 (jersey not read)",
    "team": "us",
    "actions": {
     "PASS": 2
@@ -1127,7 +1082,33 @@
    ]
   },
   {
-   "player": "T3101",
+   "player": "Player #2144 (jersey not read)",
+   "team": "us",
+   "actions": {
+    "PASS": 1
+   },
+   "timeline": [
+    [
+     129.07,
+     "PASS"
+    ]
+   ]
+  },
+  {
+   "player": "Player #2179 (jersey not read)",
+   "team": "us",
+   "actions": {
+    "SET": 1
+   },
+   "timeline": [
+    [
+     130.47,
+     "SET"
+    ]
+   ]
+  },
+  {
+   "player": "Player #2558 (jersey not read)",
    "team": "us",
    "actions": {
     "PASS": 1
@@ -1140,26 +1121,18 @@
    ]
   },
   {
-   "player": "T3163",
+   "player": "Player #3163 (jersey not read)",
    "team": "us",
    "actions": {
-    "BLOCK": 1
+    "BLOCK": 1,
+    "SPIKE": 1,
+    "DIG": 1
    },
    "timeline": [
     [
      186.73,
      "BLOCK"
-    ]
-   ]
-  },
-  {
-   "player": "T3306",
-   "team": "us",
-   "actions": {
-    "SPIKE": 1,
-    "DIG": 1
-   },
-   "timeline": [
+    ],
     [
      199.9,
      "SPIKE"
@@ -1171,7 +1144,7 @@
    ]
   },
   {
-   "player": "T3468",
+   "player": "Player #3338 (jersey not read)",
    "team": "us",
    "actions": {
     "DIG": 1
@@ -1184,20 +1157,7 @@
    ]
   },
   {
-   "player": "T3478",
-   "team": "us",
-   "actions": {
-    "FREE BALL": 1
-   },
-   "timeline": [
-    [
-     205.77,
-     "FREE BALL"
-    ]
-   ]
-  },
-  {
-   "player": "T3833",
+   "player": "Player #3833 (jersey not read)",
    "team": "us",
    "actions": {
     "PASS": 1
@@ -1210,7 +1170,7 @@
    ]
   },
   {
-   "player": "T3951",
+   "player": "Player #3951 (jersey not read)",
    "team": "us",
    "actions": {
     "SET": 1
@@ -1223,26 +1183,18 @@
    ]
   },
   {
-   "player": "T3953",
+   "player": "Player #3953 (jersey not read)",
    "team": "us",
    "actions": {
-    "SPIKE": 1
+    "SPIKE": 1,
+    "SET": 1,
+    "PASS": 1
    },
    "timeline": [
     [
      236.8,
      "SPIKE"
-    ]
-   ]
-  },
-  {
-   "player": "T4012",
-   "team": "us",
-   "actions": {
-    "SET": 1,
-    "PASS": 1
-   },
-   "timeline": [
+    ],
     [
      241.9,
      "SET"
@@ -1254,7 +1206,7 @@
    ]
   },
   {
-   "player": "T403",
+   "player": "Player #403 (jersey not read)",
    "team": "us",
    "actions": {
     "JUMP AT NET": 1
@@ -1267,20 +1219,7 @@
    ]
   },
   {
-   "player": "T417",
-   "team": "us",
-   "actions": {
-    "SPIKE": 1
-   },
-   "timeline": [
-    [
-     29.07,
-     "SPIKE"
-    ]
-   ]
-  },
-  {
-   "player": "T4239",
+   "player": "Player #4239 (jersey not read)",
    "team": "us",
    "actions": {
     "SPIKE": 1,
@@ -1298,7 +1237,38 @@
    ]
   },
   {
-   "player": "T4335",
+   "player": "Player #4245 (jersey not read)",
+   "team": "us",
+   "actions": {
+    "SET": 1,
+    "JUMP AT NET": 3,
+    "PASS": 1
+   },
+   "timeline": [
+    [
+     278.63,
+     "SET"
+    ],
+    [
+     282.1,
+     "JUMP AT NET"
+    ],
+    [
+     286.53,
+     "JUMP AT NET"
+    ],
+    [
+     287.93,
+     "JUMP AT NET"
+    ],
+    [
+     291.3,
+     "PASS"
+    ]
+   ]
+  },
+  {
+   "player": "Player #4246 (jersey not read)",
    "team": "us",
    "actions": {
     "SET": 1,
@@ -1321,20 +1291,7 @@
    ]
   },
   {
-   "player": "T4456",
-   "team": "us",
-   "actions": {
-    "SET": 1
-   },
-   "timeline": [
-    [
-     278.63,
-     "SET"
-    ]
-   ]
-  },
-  {
-   "player": "T4490",
+   "player": "Player #4490 (jersey not read)",
    "team": "us",
    "actions": {
     "SET": 4
@@ -1359,7 +1316,7 @@
    ]
   },
   {
-   "player": "T4538",
+   "player": "Player #4538 (jersey not read)",
    "team": "us",
    "actions": {
     "SPIKE": 1
@@ -1372,29 +1329,7 @@
    ]
   },
   {
-   "player": "T4618",
-   "team": "us",
-   "actions": {
-    "JUMP AT NET": 2,
-    "PASS": 1
-   },
-   "timeline": [
-    [
-     286.53,
-     "JUMP AT NET"
-    ],
-    [
-     287.93,
-     "JUMP AT NET"
-    ],
-    [
-     291.3,
-     "PASS"
-    ]
-   ]
-  },
-  {
-   "player": "T4856",
+   "player": "Player #4856 (jersey not read)",
    "team": "us",
    "actions": {
     "FREE BALL": 1
@@ -1407,7 +1342,7 @@
    ]
   },
   {
-   "player": "T5",
+   "player": "Player #5 (jersey not read)",
    "team": "us",
    "actions": {
     "PASS": 1
@@ -1420,25 +1355,34 @@
    ]
   },
   {
-   "player": "T705",
+   "player": "Player #823 (jersey not read)",
    "team": "us",
    "actions": {
-    "SERVE": 1,
-    "PASS": 1
+    "SET": 2,
+    "PASS": 1,
+    "FREE BALL": 1
    },
    "timeline": [
     [
-     45.27,
-     "SERVE"
+     63.3,
+     "SET"
     ],
     [
-     45.73,
+     65.23,
      "PASS"
+    ],
+    [
+     65.6,
+     "FREE BALL"
+    ],
+    [
+     76.0,
+     "SET"
     ]
    ]
   },
   {
-   "player": "T844",
+   "player": "Player #844 (jersey not read)",
    "team": "us",
    "actions": {
     "JUMP AT NET": 1,
@@ -1456,25 +1400,20 @@
    ]
   },
   {
-   "player": "T950",
+   "player": "Track 705 (jersey not read)",
    "team": "us",
    "actions": {
-    "SET": 1,
-    "PASS": 1,
-    "FREE BALL": 1
+    "SERVE": 1,
+    "PASS": 1
    },
    "timeline": [
     [
-     63.3,
-     "SET"
+     45.27,
+     "SERVE"
     ],
     [
-     65.23,
+     45.73,
      "PASS"
-    ],
-    [
-     65.6,
-     "FREE BALL"
     ]
    ]
   }

@@ -1,36 +1,37 @@
-time,seconds,frame,team,player,jersey,track_id,action,source
-00:06.4,6.37,191,us,#11,11,13,JUMP AT NET,DSG edge JUMP_AT_NET
-00:18.3,18.27,548,us,#7,7,89,RECEPTION,ball touch + touch order
-00:30.7,30.70,921,us,#12,12,301,JUMP AT NET,DSG edge JUMP_AT_NET
-00:30.7,30.70,921,us,#11,11,309,JUMP AT NET,DSG edge JUMP_AT_NET
-00:57.7,57.70,1731,us,#11,11,587,SPIKE,ball touch + touch order
-01:01.2,61.17,1835,us,#13,13,508,DIG,ball touch + touch order
-01:01.3,61.33,1840,us,#11,11,587,JUMP AT NET,DSG edge JUMP_AT_NET
-01:22.2,82.20,2466,us,#12,12,833,JUMP AT NET,DSG edge JUMP_AT_NET
-01:42.1,102.07,3062,us,#8,8,1042,JUMP AT NET,DSG edge JUMP_AT_NET
-01:42.1,102.10,3063,us,#12,12,1046,JUMP AT NET,DSG edge JUMP_AT_NET
-01:52.5,112.50,3375,us,#8,8,1172,JUMP AT NET,DSG edge JUMP_AT_NET
-02:04.6,124.57,3737,us,#15,15,798,JUMP AT NET,DSG edge JUMP_AT_NET
-02:04.8,124.77,3743,us,#8,8,1236,SPIKE,ball touch + touch order
-02:07.5,127.47,3824,us,#15,15,798,PASS,ball touch + touch order
-02:20.0,139.97,4199,us,#15,15,1533,BLOCK,ball touch + touch order
-02:20.2,140.20,4206,us,#8,8,1553,JUMP AT NET,DSG edge JUMP_AT_NET
-02:20.7,140.67,4220,us,#13,13,1551,JUMP AT NET,DSG edge JUMP_AT_NET
-02:42.6,162.60,4878,us,#7,7,1844,JUMP AT NET,DSG edge JUMP_AT_NET
-02:42.8,162.83,4885,us,#8,8,1864,JUMP AT NET,DSG edge JUMP_AT_NET
-02:57.9,177.87,5336,us,#15,15,1841,JUMP AT NET,DSG edge JUMP_AT_NET
-02:58.2,178.17,5345,us,#8,8,1985,DIG,ball touch + touch order
-03:18.9,198.93,5968,us,#8,8,2277,JUMP AT NET,DSG edge JUMP_AT_NET
-03:19.6,199.57,5987,us,#12,12,2274,DIG,ball touch + touch order
-03:43.8,223.80,6714,us,#11,11,2579,RECEPTION,ball touch + touch order
-03:43.8,223.80,6714,us,#7,7,2574,JUMP AT NET,DSG edge JUMP_AT_NET
-03:45.3,225.27,6758,us,#7,7,2574,JUMP AT NET,DSG edge JUMP_AT_NET
-03:47.6,227.63,6829,us,#15,15,2576,JUMP AT NET,DSG edge JUMP_AT_NET
-03:50.2,230.17,6905,us,#15,15,2697,SPIKE,ball touch + touch order
-03:54.7,234.70,7041,us,#7,7,2574,JUMP AT NET,DSG edge JUMP_AT_NET
-04:06.5,246.47,7394,us,#11,11,2904,JUMP AT NET,DSG edge JUMP_AT_NET
-04:18.6,258.63,7759,us,#7,7,3067,JUMP AT NET,DSG edge JUMP_AT_NET
-04:18.7,258.73,7762,us,#11,11,3032,JUMP AT NET,DSG edge JUMP_AT_NET
-04:29.6,269.57,8087,us,#15,15,3184,JUMP AT NET,DSG edge JUMP_AT_NET
-04:30.1,270.07,8102,us,#11,11,3180,JUMP AT NET,DSG edge JUMP_AT_NET
-04:43.5,283.47,8504,us,#12,12,3305,JUMP AT NET,DSG edge JUMP_AT_NET
+time,seconds,frame,jersey,player_id,action,description,source
+00:06.4,6.37,191,11,13,JUMP AT NET,Player with jersey #11 jumped at the net (JUMP AT NET) at 00:06.4,DSG edge JUMP_AT_NET
+00:18.3,18.27,548,7,2,RECEPTION,Player with jersey #7 received the serve (RECEPTION) at 00:18.3,ball touch + touch order
+00:30.7,30.70,921,12,135,JUMP AT NET,Player with jersey #12 jumped at the net (JUMP AT NET) at 00:30.7,DSG edge JUMP_AT_NET
+00:30.7,30.70,921,11,13,JUMP AT NET,Player with jersey #11 jumped at the net (JUMP AT NET) at 00:30.7,DSG edge JUMP_AT_NET
+00:57.7,57.70,1731,11,2,SPIKE,Player with jersey #11 spiked (SPIKE) at 00:57.7,ball touch + touch order
+01:01.2,61.17,1835,13,508,DIG,Player with jersey #13 dug the ball (DIG) at 01:01.2,ball touch + touch order
+01:01.3,61.33,1840,11,2,JUMP AT NET,Player with jersey #11 jumped at the net (JUMP AT NET) at 01:01.3,DSG edge JUMP_AT_NET
+01:22.2,82.20,2466,12,833,JUMP AT NET,Player with jersey #12 jumped at the net (JUMP AT NET) at 01:22.2,DSG edge JUMP_AT_NET
+01:42.1,102.07,3062,8,614,JUMP AT NET,Player with jersey #8 jumped at the net (JUMP AT NET) at 01:42.1,DSG edge JUMP_AT_NET
+01:42.1,102.10,3063,12,509,JUMP AT NET,Player with jersey #12 jumped at the net (JUMP AT NET) at 01:42.1,DSG edge JUMP_AT_NET
+01:52.5,112.50,3375,8,1172,JUMP AT NET,Player with jersey #8 jumped at the net (JUMP AT NET) at 01:52.5,DSG edge JUMP_AT_NET
+02:04.6,124.57,3737,15,798,JUMP AT NET,Player with jersey #15 jumped at the net (JUMP AT NET) at 02:04.6,DSG edge JUMP_AT_NET
+02:04.8,124.77,3743,8,1172,SPIKE,Player with jersey #8 spiked (SPIKE) at 02:04.8,ball touch + touch order
+02:07.5,127.47,3824,15,798,PASS,Player with jersey #15 passed the ball (PASS) at 02:07.5,ball touch + touch order
+02:20.0,139.97,4199,15,1159,BLOCK,Player with jersey #15 blocked (BLOCK) at 02:20.0,ball touch + touch order
+02:20.2,140.20,4206,8,1171,JUMP AT NET,Player with jersey #8 jumped at the net (JUMP AT NET) at 02:20.2,DSG edge JUMP_AT_NET
+02:20.7,140.67,4220,13,1551,JUMP AT NET,Player with jersey #13 jumped at the net (JUMP AT NET) at 02:20.7,DSG edge JUMP_AT_NET
+02:42.6,162.60,4878,7,1844,JUMP AT NET,Player with jersey #7 jumped at the net (JUMP AT NET) at 02:42.6,DSG edge JUMP_AT_NET
+02:42.8,162.83,4885,8,1552,JUMP AT NET,Player with jersey #8 jumped at the net (JUMP AT NET) at 02:42.8,DSG edge JUMP_AT_NET
+02:57.9,177.87,5336,15,1172,JUMP AT NET,Player with jersey #15 jumped at the net (JUMP AT NET) at 02:57.9,DSG edge JUMP_AT_NET
+02:58.2,178.17,5345,8,1551,DIG,Player with jersey #8 dug the ball (DIG) at 02:58.2,ball touch + touch order
+03:18.9,198.93,5968,8,2277,JUMP AT NET,Player with jersey #8 jumped at the net (JUMP AT NET) at 03:18.9,DSG edge JUMP_AT_NET
+03:19.6,199.57,5987,12,2274,DIG,Player with jersey #12 dug the ball (DIG) at 03:19.6,ball touch + touch order
+03:43.8,223.80,6714,11,2496,RECEPTION,Player with jersey #11 received the serve (RECEPTION) at 03:43.8,ball touch + touch order
+03:43.8,223.80,6714,7,2277,JUMP AT NET,Player with jersey #7 jumped at the net (JUMP AT NET) at 03:43.8,DSG edge JUMP_AT_NET
+03:45.3,225.27,6758,7,2277,JUMP AT NET,Player with jersey #7 jumped at the net (JUMP AT NET) at 03:45.3,DSG edge JUMP_AT_NET
+03:47.6,227.63,6829,15,2576,JUMP AT NET,Player with jersey #15 jumped at the net (JUMP AT NET) at 03:47.6,DSG edge JUMP_AT_NET
+03:50.2,230.17,6905,15,2697,SPIKE,Player with jersey #15 spiked (SPIKE) at 03:50.2,ball touch + touch order
+03:54.7,234.70,7041,7,2277,JUMP AT NET,Player with jersey #7 jumped at the net (JUMP AT NET) at 03:54.7,DSG edge JUMP_AT_NET
+04:06.5,246.47,7394,11,2277,JUMP AT NET,Player with jersey #11 jumped at the net (JUMP AT NET) at 04:06.5,DSG edge JUMP_AT_NET
+04:18.6,258.63,7759,7,2697,JUMP AT NET,Player with jersey #7 jumped at the net (JUMP AT NET) at 04:18.6,DSG edge JUMP_AT_NET
+04:18.7,258.73,7762,11,2277,JUMP AT NET,Player with jersey #11 jumped at the net (JUMP AT NET) at 04:18.7,DSG edge JUMP_AT_NET
+04:29.6,269.57,8087,15,3184,JUMP AT NET,Player with jersey #15 jumped at the net (JUMP AT NET) at 04:29.6,DSG edge JUMP_AT_NET
+04:30.1,270.07,8102,11,2277,JUMP AT NET,Player with jersey #11 jumped at the net (JUMP AT NET) at 04:30.1,DSG edge JUMP_AT_NET
+04:30.6,270.60,8118,12,3042,JUMP AT NET,Player with jersey #12 jumped at the net (JUMP AT NET) at 04:30.6,DSG edge JUMP_AT_NET
+04:43.5,283.47,8504,12,3305,JUMP AT NET,Player with jersey #12 jumped at the net (JUMP AT NET) at 04:43.5,DSG edge JUMP_AT_NET

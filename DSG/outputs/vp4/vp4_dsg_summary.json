@@ -26,13 +26,13 @@
   "BALL_FLOW": "the ball went from this player's touch to the next player's touch"
  },
  "edge_frames": {
-  "SUPPORT": 58169,
-  "AT_NET": 18788,
-  "CROWD": 12003,
-  "POSSESSION": 1570,
-  "JUMP_AT_NET": 235,
-  "MARK": 9735,
-  "BALL_FLOW": 868
+  "SUPPORT": 58471,
+  "AT_NET": 18886,
+  "CROWD": 12011,
+  "POSSESSION": 1574,
+  "JUMP_AT_NET": 241,
+  "MARK": 9779,
+  "BALL_FLOW": 869
  },
  "tactic_model": {
   "arm": "gru",
@@ -101,7 +101,7 @@
    "start_s": 1.37,
    "end_s": 6.97,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.658
+   "calibrated_probability": 0.647
   },
   {
    "start_s": 15.8,
@@ -129,15 +129,15 @@
   },
   {
    "start_s": 25.83,
-   "end_s": 30.03,
+   "end_s": 29.87,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.577
+   "calibrated_probability": 0.559
   },
   {
-   "start_s": 30.03,
+   "start_s": 29.87,
    "end_s": 31.33,
    "tactic": "Delayed Support",
-   "calibrated_probability": 0.498
+   "calibrated_probability": 0.511
   },
   {
    "start_s": 36.57,
@@ -167,7 +167,7 @@
    "start_s": 56.33,
    "end_s": 60.93,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.669
+   "calibrated_probability": 0.663
   },
   {
    "start_s": 60.93,
@@ -179,7 +179,7 @@
    "start_s": 67.83,
    "end_s": 68.9,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.655
+   "calibrated_probability": 0.648
   },
   {
    "start_s": 68.9,
@@ -191,7 +191,7 @@
    "start_s": 79.43,
    "end_s": 83.07,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.648
+   "calibrated_probability": 0.646
   },
   {
    "start_s": 83.07,
@@ -239,7 +239,7 @@
    "start_s": 111.77,
    "end_s": 114.37,
    "tactic": "Coordinated Attack",
-   "calibrated_probability": 0.653
+   "calibrated_probability": 0.652
   },
   {
    "start_s": 114.37,
@@ -257,7 +257,7 @@
    "start_s": 128.17,
    "end_s": 129.0,
    "tactic": "Spacing Breakdown",
-   "calibrated_probability": 0.351
+   "calibrated_probability": 0.35
   },
   {
    "start_s": 133.83,
@@ -305,13 +305,13 @@
    "start_s": 177.7,
    "end_s": 179.7,
    "tactic": "Delayed Support",
-   "calibrated_probability": 0.48
+   "calibrated_probability": 0.481
   },
   {
    "start_s": 184.0,
    "end_s": 186.53,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.848
+   "calibrated_probability": 0.844
   },
   {
    "start_s": 193.2,
@@ -323,7 +323,7 @@
    "start_s": 197.57,
    "end_s": 201.1,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.62
+   "calibrated_probability": 0.602
   },
   {
    "start_s": 207.43,
@@ -359,7 +359,7 @@
    "start_s": 224.2,
    "end_s": 227.47,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.465
+   "calibrated_probability": 0.419
   },
   {
    "start_s": 227.47,
@@ -425,7 +425,7 @@
    "start_s": 258.2,
    "end_s": 259.13,
    "tactic": "Coordinated Defense",
-   "calibrated_probability": 0.501
+   "calibrated_probability": 0.498
   },
   {
    "start_s": 264.77,
@@ -441,15 +441,15 @@
   },
   {
    "start_s": 269.27,
-   "end_s": 270.37,
+   "end_s": 270.33,
    "tactic": "Coordinated Attack",
-   "calibrated_probability": 0.575
+   "calibrated_probability": 0.569
   },
   {
-   "start_s": 270.37,
+   "start_s": 270.33,
    "end_s": 271.27,
    "tactic": "Spacing Breakdown",
-   "calibrated_probability": 0.483
+   "calibrated_probability": 0.475
   },
   {
    "start_s": 281.03,
@@ -472,7 +472,7 @@
  ],
  "players": [
   {
-   "player": "#11",
+   "player": "Jersey #11",
    "team": "us",
    "actions": {
     "JUMP AT NET": 6,
@@ -515,10 +515,10 @@
    ]
   },
   {
-   "player": "#12",
+   "player": "Jersey #12",
    "team": "us",
    "actions": {
-    "JUMP AT NET": 4,
+    "JUMP AT NET": 5,
     "DIG": 1
    },
    "timeline": [
@@ -539,13 +539,17 @@
      "DIG"
     ],
     [
+     270.6,
+     "JUMP AT NET"
+    ],
+    [
      283.47,
      "JUMP AT NET"
     ]
    ]
   },
   {
-   "player": "#13",
+   "player": "Jersey #13",
    "team": "us",
    "actions": {
     "DIG": 1,
@@ -563,7 +567,7 @@
    ]
   },
   {
-   "player": "#15",
+   "player": "Jersey #15",
    "team": "us",
    "actions": {
     "JUMP AT NET": 4,
@@ -603,7 +607,7 @@
    ]
   },
   {
-   "player": "#7",
+   "player": "Jersey #7",
    "team": "us",
    "actions": {
     "RECEPTION": 1,
@@ -637,7 +641,7 @@
    ]
   },
   {
-   "player": "#8",
+   "player": "Jersey #8",
    "team": "us",
    "actions": {
     "JUMP AT NET": 5,
