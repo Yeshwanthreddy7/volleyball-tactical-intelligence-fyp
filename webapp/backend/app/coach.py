@@ -146,13 +146,25 @@ def rule_summary(result: dict) -> str:
     if sum(opp.values()):
         L.append(f"Opponent: {opp.get('SERVE', 0)} serves, {opp.get('SPIKE', 0)} spikes, {opp.get('BLOCK', 0)} blocks detected.")
     L.append("Note: Delayed Support and Spacing Breakdown calls are less reliable; check them in the video. "
-             "Players are named by shirt number (#19); T<n> means the number could not be read.")
+             "Player #N is the player's ID in this analysis; shirt numbers are listed in player_actions.txt.")
     return "\n".join(L)
 
 
 def rule_answer(result: dict, question: str) -> dict:
     """Keyword-routed answer when no AI is available."""
     q = question.lower()
+    mj = re.search(r"(?:jersey|shirt)\s*(?:number|no\.?)?\s*#?\s*(\d+)", q)
+    if mj:
+        j = int(mj.group(1))
+        acts = [a for a in result.get("player_actions", []) if a.get("jersey") == j]
+        if not acts:
+            return {"answer": f"No action by the player with jersey #{j} was detected in this analysis.", "sources": []}
+        counts = {}
+        for a in acts:
+            counts[a["action"]] = counts.get(a["action"], 0) + 1
+        lines = [f"Player with jersey #{j}: " + ", ".join(f"{k} x{v}" for k, v in counts.items()) + "."]
+        lines += [f"{ts(a['time'])}: {a.get('text') or a['action']}" for a in acts[:12]]
+        return {"answer": "\n".join(lines), "sources": []}
     m = re.search(r"(?:player|#)\s*#?\s*(\d+)", q)
     if m:
         p = player_view(result, int(m.group(1)))
@@ -197,10 +209,11 @@ Ground every statement in the tools: call them to read tactic moments (with the 
 
 Style:
 - Short, practical answers a coach can act on. Plain English.
-- Cite the video time (m:ss.s) and the player (Player #N) for every claim, so the coach can click and check.
+- Cite the video time (m:ss.s) and the player for every claim, so the coach can click and check. Name a player by their ID and, when it is known, their shirt number: "Player #7 (jersey #19)".
 - When you recommend training, take it from search_coaching_knowledge and name the source.
 - Delayed Support and Spacing Breakdown calls are less reliable (about 1 in 4 correct on unseen videos); say so when they matter to your answer.
-- Players are named by their shirt number (#19), read from the back of the shirt. T<n> means the number could not be read and the tracker number is shown instead.
+- Player #N is the player's own ID in this analysis (as on the Players tab). Their shirt number is the separate "jersey" field, read from the back of the shirt; it is null when it could not be read.
+- For "who did what" questions (who spiked, how many sets did jersey #14 make), use list_player_actions: every serve, reception, set, spike, block, dig, pass, free ball and jump at the net by our players, with the time and the jersey of the player who made it.
 - If the data cannot answer the question, say so."""
 
 
@@ -243,10 +256,23 @@ def _tools(result: dict):
         """One player's statistics and every tactic moment they were credited or blamed for.
 
         Args:
-            player_id: Tracker number of the player (as in "Player #7").
+            player_id: The player's ID (as in "Player #7"), not the shirt number.
         """
         p = player_view(result, player_id)
         return json.dumps(p) if p else f"Player #{player_id} is not one of the tracked players in this analysis."
+
+    @beta_tool
+    def list_player_actions(jersey: int = -1, action: str = "") -> str:
+        """Our players' actions in time order: serve, reception, set, spike, block, dig, pass, free ball, jump at net.
+
+        Args:
+            jersey: Optional shirt number to filter on (-1 = all players).
+            action: Optional action name to filter on, e.g. SPIKE (empty = all actions).
+        """
+        acts = [a for a in result.get("player_actions", [])
+                if (jersey < 0 or a.get("jersey") == jersey) and (not action or a["action"] == action.upper())]
+        return json.dumps([{"time": ts(a["time"]), "jersey": a.get("jersey"), "player_id": a.get("player_id"),
+                            "action": a["action"], "description": a.get("text", "")} for a in acts][:200])
 
     @beta_tool
     def get_opponent_actions() -> str:
@@ -263,7 +289,7 @@ def _tools(result: dict):
         return json.dumps(search_kb(query, k=3))
 
     return [get_match_overview, list_tactic_moments, list_players, get_player,
-            get_opponent_actions, search_coaching_knowledge]
+            list_player_actions, get_opponent_actions, search_coaching_knowledge]
 
 
 def ai_answer(result: dict, question: str, history: list[dict] | None = None) -> dict:

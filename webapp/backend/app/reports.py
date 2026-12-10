@@ -162,10 +162,11 @@ def player_report_txt(result: dict, video_name: str) -> str:
         L += ["  No player could be tracked long enough in this part of the video.", RULE]
         return "\r\n".join(L) + "\r\n"
     L += ["PLAYERS", THIN,
-          f"  {'PLAYER':<9}{'ON COURT':>9}{'DIST.':>8}{'TOP SPD':>10}{'ATTACKS':>9}{'DEFENCES':>10}"
+          f"  {'PLAYER':<9}{'JERSEY':>7}{'ON COURT':>9}{'DIST.':>8}{'TOP SPD':>10}{'ATTACKS':>9}{'DEFENCES':>10}"
           f"{'LATE':>6}{'GAPS':>6}{'IMPACT':>10}", THIN]
     for p in players:
-        L.append(f"  {p.get('label', '#%s' % p['id']):<9}{p['seconds_on_court']:>8.0f}s{p['distance_m']:>7.0f}m{p['top_speed']:>7.1f}m/s"
+        jer = f"#{p['jersey']}" if p.get("jersey") is not None else "-"
+        L.append(f"  {p.get('label', '#%s' % p['id']):<9}{jer:>7}{p['seconds_on_court']:>8.0f}s{p['distance_m']:>7.0f}m{p['top_speed']:>7.1f}m/s"
                  f"{p['attacks_driven']:>9}{p['defences_in']:>10}{p['late_reactions']:>6}{p['spacing_errors']:>6}"
                  f"{p['impact']:>10}")
     L += [THIN, "", "PLAYER BY PLAYER", THIN]
@@ -173,7 +174,8 @@ def player_report_txt(result: dict, video_name: str) -> str:
     for p in players[:8]:
         good = [g for g in segs if p["id"] in g.get("credit", []) and g["tactic"] == "Coordinated Attack"]
         bad = [g for g in segs if p["id"] in g.get("fault", [])]
-        L.append(f"  Player {p.get('label', '#%s' % p['id'])}  (impact {p['impact']}, {p['impact_score']:+.1f} per minute)")
+        jer = f", jersey #{p['jersey']}" if p.get("jersey") is not None else ""
+        L.append(f"  Player {p.get('label', '#%s' % p['id'])}{jer}  (impact {p['impact']}, {p['impact_score']:+.1f} per minute)")
         if good:
             L += _wrap("    Strength: drove the attack at " + ", ".join(ts(g["start"]) for g in good[:6]), 78, "      ")
         if bad:
@@ -182,8 +184,8 @@ def player_report_txt(result: dict, video_name: str) -> str:
             L.append("    No attack led and no fault recorded in this clip.")
         L.append("")
     L += [THIN, "Notes",
-          "  * PLAYER is the shirt number read from the player's back (#19). T<n> = the number",
-          "    could not be read, so the tracker number is shown; see the picture on the website.",
+          "  * PLAYER is the player's own ID in this analysis (see the picture on the website);",
+          "    JERSEY is the shirt number read from the back of the shirt ('-' = not readable).",
           "  * Attacks: times the player was one of the two fastest towards the net in a",
           "    Coordinated Attack. Late/Gaps: times named in Delayed Support / Spacing Breakdown",
           "    (those two calls are less reliable - check them in the video).",
@@ -201,19 +203,22 @@ def player_actions_txt(result: dict, video_name: str) -> str:
     L = _header("OUR PLAYERS  -  JERSEY NUMBER, TIME, ACTION", result, video_name)
     L += [f"  Our jersey numbers read: {', '.join('#%d' % n for n in roster.get('us', [])) or '-'}",
           "", "TIMELINE  (times are positions in the original video)", THIN,
-          f"  {'#':>4}  {'TIME':<10} {'PLAYER':<7} {'ACTION':<12}", THIN]
+          f"  {'#':>4}  {'TIME':<10} {'JERSEY':<7} {'ACTION':<12} WHAT HAPPENED", THIN]
     if not acts:
         L.append("  No action by our players was detected in the analysed part of the video.")
     for i, a in enumerate(acts, 1):
-        L.append(f"  {i:>4}  {ts(a['time']):<10} {a['player']:<7} {a['action']:<12}")
+        j = f"#{a['jersey']}" if a.get("jersey") is not None else "-"
+        text = a.get("text") or f"{a['player']} {a['action']}"
+        L += _wrap(f"  {i:>4}  {ts(a['time']):<10} {j:<7} {a['action']:<12} {text}", 78, " " * 37)
     L += ["", "ACTIONS PER PLAYER", THIN]
     for p in dsg.get("players", []):
-        L.append(f"  {p['player']:<6} " + ", ".join(
+        L.append(f"  {p['player']:<30} " + ", ".join(
             f"{k} x{v}" for k, v in sorted(p["actions"].items(), key=lambda kv: -kv[1])))
     L += ["", THIN, "Notes",
-          "  * Only our team (near side) is listed. PLAYER is the shirt number read from the",
-          "    player's back (EasyOCR, digits only); the opponent's actions are in opponent_report.txt.",
-          "    T<n> = the number could not be read; the tracker number is shown instead.",
+          "  * Only our team (near side) is listed. JERSEY is the shirt number read from the",
+          "    player's back (EasyOCR, digits only) at the moment of the action; '-' = not readable.",
+          "    Player #N is the player's own ID in this analysis (as on the Players tab).",
+          "  * The opponent's serves, spikes and blocks are in opponent_report.txt.",
           "  * Ball-touch actions (SERVE, RECEPTION, SET, SPIKE, BLOCK, DIG, PASS, FREE BALL) come from",
           "    sharp changes in the ball path next to a player and the volleyball touch order.",
           "  * JUMP AT NET comes from the Dynamic Scene Graph: feet off the floor within 1.5 m of the net.",

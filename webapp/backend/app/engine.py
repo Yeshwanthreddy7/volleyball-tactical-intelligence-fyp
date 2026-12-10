@@ -277,7 +277,7 @@ def render_video(cache: Path, job_dir: Path, progress: Progress, lo: float, hi: 
         tap = lambda msg: print(msg, flush=True)        # noqa: E731
         st = dv.analyse(cache, dsg_dir, log=tap)
         summ = dv.write_outputs(st, dsg_dir)
-        dv.render(st, out, log=tap, pic_dir=dsg_dir / "players")
+        dv.render(st, out, log=tap, pic_dir=dsg_dir / "players", style="clean")
     fps, start, n = st["fps"], st["start"], st["n"]
 
     import team_tactics as tt
@@ -305,8 +305,9 @@ def render_video(cache: Path, job_dir: Path, progress: Progress, lo: float, hi: 
             shutil.copyfile(src, dst / src.name)
             pl["picture"] = src.name
     actions = [{"time": round(a["t"], 2), "frame": int(a["frame"]), "team": dv.TEAM_LABEL[a["team"]],
-                "player": a["player"], "jersey": a["jersey"], "track_id": a["track_id"],
-                "action": a["action"], "source": a["source"]} for a in st["actions"]]
+                "player": a["player"], "player_id": a.get("player_id"), "jersey": a["jersey"],
+                "track_id": a["track_id"], "action": a["action"], "text": a.get("text", ""),
+                "source": a["source"]} for a in st["actions"]]
     share = Counter(dv.CLASSES[v] if v >= 0 else "no call" for v in st["lab"])
     meta = st["meta"] or {}
     return {"raw": out, "fps": fps, "frames": n, "segments": segments, "events": events,

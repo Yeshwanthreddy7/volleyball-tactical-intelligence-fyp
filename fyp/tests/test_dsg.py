@@ -55,3 +55,11 @@ def test_jersey_split_on_id_switch():
                 (90, 7, 1, 19, 0.9), (100, 7, 1, 19, 0.9), (120, 7, 1, 19, 0.9)]
     pieces = jy.split_tracks(readings, fps)
     assert [p["number"] for p in sorted(pieces, key=lambda p: p["a"])] == [3, 19]
+
+
+def test_action_sentence_names_the_jersey():
+    import dsg_video as dv
+    a = dict(jersey=14, player="Player #3", action="SPIKE", t=83.4)
+    assert dv.action_sentence(a) == "Player with jersey #14 spiked (SPIKE) at 01:23.4"
+    a["jersey"] = None
+    assert dv.action_sentence(a).startswith("Player #3 (jersey number not read) spiked")

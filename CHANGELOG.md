@@ -13,6 +13,9 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - DSG-annotated videos for all 11 matches (`DSG/outputs/<video>/`; the mp4s are not committed).
 
 ### Changed
+- Website video in the "clean" style. It shows our team only: the court box, nodes at our players' feet, links between all of them, and the ball with a line to each player. The mapping is continuous, holding missed players and following camera pans. A bottom caption shows the tactic and the latest action ("Player with jersey #3: SPIKE").
+- Players keep their own ID; the jersey is a separate field. Action reports read "Player with jersey #14 spiked (SPIKE) at 01:23.4".
+- Coach assistant (Claude Opus 5.5, tool runner): new `list_player_actions` tool, and the rule-based fallback answers "what did jersey 14 do?".
 - The website engine runs the DSG pipeline. Its video shows the graph, jersey tags, action pop-ups and a side panel, and its tactics come from the calibrated GRU.
 - The Azure image uses `python:3.12-slim-bookworm` and builds with the host network: PyPI TLS timed out from the VM with OpenSSL 3.5.
 

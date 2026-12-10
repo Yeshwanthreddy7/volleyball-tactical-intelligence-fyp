@@ -68,7 +68,8 @@ def fmt_t(s):
 SERVE_ZONE_M = 3.5          # the server stands up to this far behind the end line
 
 
-NET_OVERSHOOT_M = 7.0      # a jumping player's feet project up to this far over the net
+SIDE_MARGIN_M = 1.5         # players outside the sidelines still belong to the formation
+NET_OVERSHOOT_M = 7.0     # a jumping player's feet project up to this far over the net
 
 
 def _cut_off(q, W, H, m=3):
@@ -95,7 +96,10 @@ def clamp_over_net(players):
 
 def in_half(q, team, m=nr.COURT_MARGIN_M):
     X, Y = q["court"]
-    if not (-m <= X <= 9 + m):
+    # players chase the ball past the sidelines; line judges stand at the corners, so the wider
+    # side margin applies only between the attack line and 1 m before the end lines
+    side = SIDE_MARGIN_M if (1.0 <= Y <= 17.0) else m
+    if not (-side <= X <= 9 + side):
         return False
     return ((9 - NET_OVERSHOOT_M <= Y <= 18 + SERVE_ZONE_M) if team == US
             else (-SERVE_ZONE_M <= Y <= 9 + NET_OVERSHOOT_M))
@@ -381,7 +385,12 @@ def analyse(cache, out_dir, step=None, log=print):
                                 track_id=int(tid), action="JUMP AT NET", source="DSG edge JUMP_AT_NET"))
     actions.sort(key=lambda r: r["f"])
 
-    expl, pstats, best = player_analysis(players, lab, fps, start, cam_ok, label)
+    expl, pstats, best, track_to_player = player_analysis(players, lab, fps, start, cam_ok, label)
+    for a in actions:                      # the player's own ID next to the jersey
+        pid = track_to_player.get(a["track_id"])
+        a["player_id"] = pid
+        a["player"] = f"Player #{pid}" if pid is not None else f"Track {a['track_id']}"
+        a["text"] = action_sentence(a)
     state = dict(video=video, name=name, fps=fps, start=start, n=n, W=W, H=H, cam_ok=cam_ok, live=live,
                  ball=ball_draw, graphs=graphs, actions=actions, lab=lab, prob=prob, meta=meta,
                  roster=rost, edge_tot=edge_tot, events=events,
@@ -390,67 +399,47 @@ def analyse(cache, out_dir, step=None, log=print):
     return state
 
 
-UNREAD_ID_BASE = 1000      # players whose shirt number was never read: id = 1000 + tracker id
+ACTION_VERB = {"SERVE": "served", "RECEPTION": "received the serve", "SET": "set the ball",
+               "SPIKE": "spiked", "BLOCK": "blocked", "DIG": "dug the ball", "PASS": "passed the ball",
+               "FREE BALL": "played a free ball", "JUMP AT NET": "jumped at the net"}
+
+
+def action_sentence(a):
+    """'Player with jersey #14 spiked (SPIKE) at 01:23.4'."""
+    who = (f"Player with jersey #{a['jersey']}" if a["jersey"] is not None
+           else f"{a['player']} (jersey number not read)")
+    return f"{who} {ACTION_VERB.get(a['action'], a['action'].lower())} ({a['action']}) at {fmt_t(a['t'])}"
 
 
 def player_analysis(players, lab, fps, start, cam_ok, label):
-    """player_analytics (who made each tactic moment happen + per-player stats),
-    with players identified by SHIRT NUMBER.
+    """player_analytics (who made each tactic moment happen + per-player stats).
 
-    Each stitched player gets the jersey read most often on its tracks. Players
-    sharing a number (one player split into two chains) are merged. A player
-    whose number was never read keeps id 1000 + tracker id and label "T<id>".
-    Returns (segment explanations, player stats, {id: (frame, box)} for pictures)."""
+    Players keep their own player ID (the stitched tracker identity, "Player #7").
+    The shirt number is a separate field: each player gets the jersey read most
+    often on their tracks (None when never read), and the explanations name both
+    ("Player #7 (jersey #19)").
+    Returns (segment explanations, player stats, {id: (frame, box)}, {track id: player id})."""
     expl, stats, best = pa.analyse(players, lab, fps, start, US, cam_ok)
     votes = defaultdict(Counter)
     for (fi, tid), num in label.items():
         votes[tid][num] += 1
-    remap = {}
+    jersey, track_to_player = {}, {}
     for st in stats:
         c = Counter()
         for tid in st["track_ids"]:
             c.update(votes.get(tid, {}))
-        remap[st["id"]] = c.most_common(1)[0][0] if c else UNREAD_ID_BASE + st["id"]
-    merged = {}
-    for st in stats:
-        nid = remap[st["id"]]
-        st = dict(st, jersey=nid if nid < UNREAD_ID_BASE else None,
-                  label=f"#{nid}" if nid < UNREAD_ID_BASE else f"T{st['id']}", id=nid)
-        if nid not in merged:
-            merged[nid] = st
-            continue
-        m = merged[nid]
-        tot = m["seconds_on_court"] + st["seconds_on_court"]
-        m["avg_speed"] = round((m["avg_speed"] * m["seconds_on_court"] + st["avg_speed"] * st["seconds_on_court"])
-                               / max(tot, 1e-6), 2)
-        m["top_speed"] = max(m["top_speed"], st["top_speed"])
-        for k in ("seconds_on_court", "distance_m", "attacks_driven", "defences_in", "late_reactions",
-                  "spacing_errors", "defence_out_of_step"):
-            m[k] = round(m[k] + st[k], 1) if isinstance(m[k], float) else m[k] + st[k]
-        m["track_ids"] = sorted(set(m["track_ids"]) | set(st["track_ids"]))
-    for m in merged.values():
-        plus = m["attacks_driven"] + 0.5 * m["defences_in"]
-        minus = m["late_reactions"] + m["spacing_errors"] + 0.5 * m["defence_out_of_step"]
-        m["impact_score"] = round((plus - minus) / max(m["seconds_on_court"] / 60.0, 0.25), 2)
-        m["impact"] = "positive" if plus > minus else ("negative" if minus > plus else "neutral")
+            track_to_player[int(tid)] = int(st["id"])
+        jersey[st["id"]] = int(c.most_common(1)[0][0]) if c else None
+        st["jersey"] = jersey[st["id"]]
+        st["label"] = f"#{st['id']}"
 
     def name(pid):
-        nid = remap.get(pid, UNREAD_ID_BASE + pid)
-        return f"#{nid}" if nid < UNREAD_ID_BASE else f"T{pid}"
+        j = jersey.get(pid)
+        return f"#{pid} (jersey #{j})" if j is not None else f"#{pid}"
     import re
     for s in expl:
         s["why"] = re.sub(r"#(\d+)", lambda mt: name(int(mt.group(1))), s["why"])
-        s["credit"] = sorted({remap.get(i, UNREAD_ID_BASE + i) for i in s["credit"]})
-        s["fault"] = sorted({remap.get(i, UNREAD_ID_BASE + i) for i in s["fault"]})
-        s["players"] = sorted({remap.get(i, UNREAD_ID_BASE + i) for i in s["players"]})
-    pics = {}
-    for pid, (f, box) in best.items():
-        nid = remap.get(pid, UNREAD_ID_BASE + pid)
-        area = (box[2] - box[0]) * (box[3] - box[1])
-        if nid not in pics or area > pics[nid][2]:
-            pics[nid] = (f, box, area)
-    ranked = sorted(merged.values(), key=lambda s: -s["seconds_on_court"])
-    return expl, ranked, {k: (f, b) for k, (f, b, _) in pics.items()}
+    return expl, stats, best, track_to_player
 
 
 def _node_of(nodes, tid):
@@ -466,10 +455,11 @@ def write_outputs(st, out_dir):
     fps, start = st["fps"], st["start"]
     with open(out_dir / f"{slug}_player_actions.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["time", "seconds", "frame", "team", "player", "jersey", "track_id", "action", "source"])
+        w.writerow(["time", "seconds", "frame", "jersey", "player_id", "action", "description", "source"])
         for a in st["actions"]:
-            w.writerow([fmt_t(a["t"]), f"{a['t']:.2f}", a["frame"], TEAM_LABEL[a["team"]], a["player"],
-                        a["jersey"] if a["jersey"] is not None else "", a["track_id"], a["action"], a["source"]])
+            w.writerow([fmt_t(a["t"]), f"{a['t']:.2f}", a["frame"], a["jersey"] if a["jersey"] is not None else "",
+                        a.get("player_id") if a.get("player_id") is not None else "", a["action"],
+                        a.get("text", ""), a["source"]])
     # tactic segments
     import team_tactics as tt
     segs = []
@@ -479,7 +469,8 @@ def write_outputs(st, out_dir):
                              tactic=CLASSES[v], calibrated_probability=round(float(st["prob"][a:b + 1, v].mean()), 3)))
     per_player = defaultdict(lambda: dict(team=None, actions=Counter(), timeline=[]))
     for a in st["actions"]:
-        p = per_player[(a["team"], a["player"])]
+        key = f"Jersey #{a['jersey']}" if a["jersey"] is not None else f"{a['player']} (jersey not read)"
+        p = per_player[(a["team"], key)]
         p["team"] = TEAM_LABEL[a["team"]]
         p["actions"][a["action"]] += 1
         p["timeline"].append([round(a["t"], 2), a["action"]])
@@ -514,15 +505,16 @@ def report_txt(st, s):
            f"Analysed   : {fmt_t(s['analysed_s'][0])} - {fmt_t(s['analysed_s'][1])} ({st['fps']:.2f} fps)",
            f"Our team   : near side (blue).  Jersey numbers read: {', '.join('#%d' % n for n in s['roster'].get('us', [])) or '-'}",
            "", "OUR PLAYER ACTION TIMELINE  (time = position in the original video)", L_,
-           f"  {'TIME':<9}{'PLAYER':<8}{'ACTION':<13}SOURCE", L_]
+           f"  {'TIME':<9}{'JERSEY':<8}{'ACTION':<13}WHAT HAPPENED", L_]
     for a in st["actions"]:
-        out.append(f"  {fmt_t(a['t']):<9}{a['player']:<8}{a['action']:<13}{a['source']}")
+        j = f"#{a['jersey']}" if a["jersey"] is not None else "-"
+        out.append(f"  {fmt_t(a['t']):<9}{j:<8}{a['action']:<13}{a.get('text', '')}")
     if not st["actions"]:
         out.append("  No player action was detected.")
     out += ["", "ACTIONS PER PLAYER", L_]
     for p in s["players"]:
         acts = ", ".join(f"{k} x{v}" for k, v in sorted(p["actions"].items(), key=lambda kv: -kv[1]))
-        out.append(f"  {p['player']:<6} {acts}")
+        out.append(f"  {p['player']:<30} {acts}")
     out += ["", "TEAM TACTIC (DSG temporal model, calibrated probability)", L_]
     for g in s["tactic_segments"]:
         out.append(f"  {fmt_t(g['start_s'])} - {fmt_t(g['end_s'])}  {g['tactic']:<21} {g['calibrated_probability'] * 100:4.0f}%")
@@ -533,9 +525,10 @@ def report_txt(st, s):
         out.append(f"  {t:<12}{s['edge_frames'].get(t, 0):>9}   {dc.EDGE_RULES[t]}")
     m = s["tactic_model"]
     out += ["", L_, "Notes",
-            "  * Only our team (near side) is listed. PLAYER is the shirt number read from the",
-            "    player's back (EasyOCR on the torso) at the moment of the action.",
-            "    T<n> = a player whose number was not readable; the tracker number is shown instead.",
+            "  * Only our team (near side) is listed. JERSEY is the shirt number read from the",
+            "    player's back (EasyOCR on the torso) at the moment of the action; Player #N is the",
+            "    player's own ID in this analysis (the same as on the website's Players tab).",
+            "    '-' in JERSEY = the number was not readable at that moment.",
             "  * Ball-touch actions come from sharp changes in the ball path next to a player plus",
             "    the volleyball touch order; JUMP AT NET comes from the DSG (feet off the floor at the net).",
             ]
@@ -552,17 +545,28 @@ PANEL_W = 440
 OUT_H = 720
 
 
-def render(st, out_path, max_frames=0, log=print, pic_dir=None):
+def render(st, out_path, max_frames=0, log=print, pic_dir=None, style="clean"):
     """Annotated video. With `pic_dir`, also saves one picture per player
-    (player_<id>.jpg, the frame where the player's box is largest)."""
+    (player_<id>.jpg, the frame where the player's box is largest).
+
+    style "clean" (default, the website video): our team only, drawn on every
+    frame of the normal camera view at the source resolution - the court box,
+    a node at each of our players' feet, links between all our players, the
+    ball with a line to each of our players, and a caption at the bottom with
+    our team's tactic and the latest action of ours ("Player with jersey #14:
+    SPIKE"). Nothing is drawn for the opponent.
+    style "panel": the research view (both teams, typed edges, jersey tags,
+    side panel with the top-down graph), 720 px high."""
     fps, start, W, H = st["fps"], st["start"], st["W"], st["H"]
     bc.set_court(st["name"])           # a state loaded from disk must not use the default court
     bc.MAIN_W, bc.MAIN_H = W, H
-    s = OUT_H / H
+    clean = style == "clean"
+    s = 1.0 if clean else OUT_H / H
     OW = int(round(W * s))
+    OH = H if clean else OUT_H
     n = st["n"] if not max_frames else min(st["n"], max_frames)
     import imageio_ffmpeg
-    writer = imageio_ffmpeg.write_frames(str(out_path), (OW + PANEL_W, OUT_H), fps=fps, codec="libx264",
+    writer = imageio_ffmpeg.write_frames(str(out_path), (OW + (0 if clean else PANEL_W), OH), fps=fps, codec="libx264",
                                          quality=None, pix_fmt_out="yuv420p",
                                          output_params=["-crf", "20", "-preset", "veryfast"], macro_block_size=8)
     writer.send(None)
@@ -573,6 +577,7 @@ def render(st, out_path, max_frames=0, log=print, pic_dir=None):
     for a in st["actions"]:
         act_by_f[a["f"]].append(a)
     popups = []
+    clean_view = CleanView(st) if clean else None
     shots = defaultdict(list)
     if pic_dir is not None:
         Path(pic_dir).mkdir(parents=True, exist_ok=True)
@@ -593,11 +598,13 @@ def render(st, out_path, max_frames=0, log=print, pic_dir=None):
         if s != 1:
             img = cv2.resize(img, (OW, OUT_H), interpolation=cv2.INTER_AREA)
         g = st["graphs"][fi]
-        popups = [p for p in popups if fi - p["f"] <= int(1.2 * fps)] + act_by_f.get(fi, [])
-        if st["cam_ok"][fi] and g["nodes"]:
-            draw_graph(img, g, st["ball"][fi] * s, net_l, s, popups, fi)
-        panel = draw_panel(st, fi, g)
-        frame = np.hstack([img, panel])
+        popups = [p for p in popups if fi - p["f"] <= int(1.5 * fps)] + act_by_f.get(fi, [])
+        if clean:
+            frame = clean_view.draw(img, fi, popups) if clean_view else img
+        else:
+            if st["cam_ok"][fi] and g["nodes"]:
+                draw_graph(img, g, st["ball"][fi] * s, net_l, s, popups, fi)
+            frame = np.hstack([img, draw_panel(st, fi, g)])
         writer.send(np.ascontiguousarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)))
         if fi % 1000 == 0:
             log(f"  render {fi}/{n} ({time.time() - t0:.0f}s)")
@@ -609,6 +616,121 @@ def render(st, out_path, max_frames=0, log=print, pic_dir=None):
     if abs(got - n) > 2:
         raise RuntimeError(f"output has {got} frames, expected {n}")
     log(f"video -> {out_path} ({got} frames)")
+
+
+CLEAN_BOX = (90, 200, 90)          # BGR: court box
+CLEAN_NODE = (60, 200, 60)
+CLEAN_LINK = (215, 150, 50)
+CLEAN_BALL = (0, 215, 255)
+NET_HEIGHT_M = 2.43
+HOLD_S = 0.6                       # a player missed by the detector keeps the last position this long
+
+
+class CleanView:
+    """The website's video overlay: our team only, continuous through live play."""
+
+    def __init__(self, st):
+        self.st, self.fps = st, st["fps"]
+        W, H = st["W"], st["H"]
+        far = bc.to_img(np.array([[0, 0.0], [9, 0.0]]))
+        near = bc.to_img(np.array([[0, 18.0], [9, 18.0]]))
+        net = bc.to_img(np.array([[0, 9.0], [9, 9.0]]))
+        px_per_m = abs(net[1, 0] - net[0, 0]) / 9.0          # court width at the net
+        net_top = float(min(net[:, 1]) - NET_HEIGHT_M * px_per_m)
+        xs = np.concatenate([far[:, 0], near[:, 0], net[:, 0]])
+        self.box = (int(np.clip(xs.min(), 2, W - 3)), int(np.clip(min(net_top, far[:, 1].min()), 2, H - 3)),
+                    int(np.clip(xs.max(), 2, W - 3)), int(np.clip(near[:, 1].max(), 2, H - 3)))
+        self.held, self.prev = {}, {}
+        self.scale = max(1.0, H / 720)
+
+    def our_nodes(self, fi):
+        """Our players' feet this frame; players missed for < HOLD_S keep their last place."""
+        g = self.st["graphs"][fi]
+        cur = {}
+        for nd in g["nodes"]:
+            if nd["team"] == US:
+                cur[nd["q"]["id"]] = np.asarray(nd["q"]["feet"], float)
+        # the broadcast camera pans and zooms: move held points with the image, by the median
+        # shift of the players seen in this frame and the last one; no shared player = drop them
+        prev = self.prev
+        common = [t for t in cur if t in prev]
+        steady = False
+        if len(common) >= 3:
+            d = np.array([cur[t] - prev[t] for t in common])
+            shift = np.median(d, axis=0)
+            # a zoom moves players apart: the spread of their motion gives it away
+            steady = np.linalg.norm(shift) <= 6 * self.scale and np.median(
+                np.linalg.norm(d - shift, axis=1)) <= 3 * self.scale
+        if steady:
+            self.held = {t: (f0, p + shift) for t, (f0, p) in self.held.items()}
+        elif prev:
+            self.held = {}
+        self.prev = dict(cur)
+        for tid, p in cur.items():
+            self.held[tid] = (fi, p)
+        hold = int(HOLD_S * self.fps)
+        self.held = {t: v for t, v in self.held.items() if fi - v[0] <= hold}
+        pts = list(cur.values())
+        for tid, (f0, p) in sorted(self.held.items(), key=lambda kv: -kv[1][0]):
+            if len(pts) >= 6:
+                break
+            if tid not in cur and all(np.linalg.norm(p - q) > 25 * self.scale for q in pts):
+                pts.append(p)
+        return pts[:6]
+
+    def draw(self, img, fi, popups):
+        st, k = self.st, self.scale
+        if not st["cam_ok"][fi]:                      # replay / close-up: different geometry, plain frame
+            self.held, self.prev = {}, {}
+            return img
+        x0, y0, x1, y1 = self.box
+        cv2.rectangle(img, (x0, y0), (x1, y1), CLEAN_BOX, max(2, int(2 * k)), cv2.LINE_AA)
+        pts = self.our_nodes(fi)
+        lw = max(1, int(round(1.5 * k)))
+        for i in range(len(pts)):
+            for j in range(i + 1, len(pts)):
+                cv2.line(img, _pt(pts[i]), _pt(pts[j]), CLEAN_LINK, lw, cv2.LINE_AA)
+        b = st["ball"][fi]
+        if not np.isnan(b[0]):
+            for p in pts:
+                cv2.line(img, _pt(b), _pt(p), CLEAN_BALL, lw, cv2.LINE_AA)
+        r = int(7 * k)
+        for p in pts:
+            cv2.circle(img, _pt(p), r + 2, (20, 40, 20), -1, cv2.LINE_AA)
+            cv2.circle(img, _pt(p), r, CLEAN_NODE, -1, cv2.LINE_AA)
+        if not np.isnan(b[0]):
+            cv2.circle(img, _pt(b), int(11 * k), (30, 30, 30), max(2, int(2 * k)), cv2.LINE_AA)
+            cv2.circle(img, _pt(b), int(9 * k), CLEAN_BALL, -1, cv2.LINE_AA)
+        lines = []
+        if popups:
+            a = popups[-1]
+            who = f"Player with jersey #{a['jersey']}" if a["jersey"] is not None else f"Player {a['player']}"
+            lines.append(f"{who}: {a['action']}")
+        lab = st["lab"][fi]
+        if lab >= 0:
+            lines.append(f"Near-side team: {CLASSES[lab]}")
+        if lines:
+            _caption(img, lines, k)
+        return img
+
+
+def _caption(img, lines, k):
+    """Dark box at the bottom left with white text, newest line last."""
+    H = img.shape[0]
+    font, sc, th = cv2.FONT_HERSHEY_DUPLEX, 0.9 * k, max(1, int(round(1.6 * k)))
+    sizes = [cv2.getTextSize(t, font, sc, th)[0] for t in lines]
+    pad, gap = int(12 * k), int(10 * k)
+    w = max(s[0] for s in sizes) + 2 * pad
+    h = sum(s[1] for s in sizes) + gap * (len(lines) - 1) + 2 * pad
+    x0, y1 = int(0.02 * img.shape[1]), H - int(0.03 * H)
+    y0 = y1 - h
+    roi = img[max(0, y0):y1, x0:x0 + w]
+    roi[:] = (roi * 0.25).astype(np.uint8)
+    y = y0 + pad
+    for t, (tw, tht) in zip(lines, sizes):
+        y += tht
+        cv2.putText(img, t, (x0 + pad, y), font, sc, (255, 255, 255), th, cv2.LINE_AA)
+        y += gap
 
 
 def _node_col(nd):
@@ -775,6 +897,8 @@ def main():
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--max-frames", type=int, default=0)
     ap.add_argument("--reanalyse", action="store_true")
+    ap.add_argument("--style", choices=["clean", "panel"], default="clean",
+                    help="clean = website video (our team only); panel = research view with side panel")
     args = ap.parse_args()
     slug = args.slug or Path(args.cache).stem.replace("cache_", "")
     out_dir = DSG / "outputs" / slug
@@ -789,7 +913,7 @@ def main():
     summ = write_outputs(st, out_dir)
     print(f"roster {summ['roster']}  actions {len(st['actions'])}  tactic segments {len(summ['tactic_segments'])}")
     if args.render:
-        render(st, out_dir / f"{slug}_dsg.mp4", args.max_frames)
+        render(st, out_dir / f"{slug}_dsg.mp4", args.max_frames, style=args.style)
 
 
 if __name__ == "__main__":

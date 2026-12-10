@@ -36,6 +36,18 @@ python DSG/code/train_dsg_lovo.py          # LOVO evaluation + deployed model (~
 python -m pytest fyp/tests/test_dsg.py
 ```
 
+## The website video (clean style)
+
+The video the website returns (`dsg_video.render(..., style="clean")`) shows only our team, on every frame of the normal camera view and at the source resolution:
+- the court box
+- a green node at each of our players' feet, with links between all of them
+- the ball, with a yellow line to each of our players
+- a caption at the bottom: our team's tactic ("Near-side team: Coordinated Attack") and, for 1.5 s after each action, who did it ("Player with jersey #3: SPIKE")
+
+Nothing is drawn for the opponent. A player the detector misses for a few frames keeps their last place for 0.6 s, so the mapping stays continuous. Held places move with the camera when it pans, and are dropped while it zooms. The research view, with both teams, typed edges, jersey tags and the side panel, is `--style panel`.
+
+**Player IDs and jerseys.** Every player keeps their own ID in the analysis ("Player #7", the stitched tracker identity, as on the website's Players tab). The shirt number is a separate field. Reports name the jersey of whoever made each action: "Player with jersey #14 spiked (SPIKE) at 01:23.4".
+
 ## Identity: jersey numbers (our team only)
 
 Only our team (near side, the team being coached) is read. Opponents are nodes in the graph without numbers (`OPP1`–`OPP6`) and are not part of the action timeline; their serves, spikes and blocks are in the separate opponent report. Each action in the timeline carries the jersey of the player who made it, read at that moment. If that frame has no reading, the same track's reading nearest in time is used, at most 2 s away.
